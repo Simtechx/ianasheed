@@ -145,7 +145,10 @@ const ContentSections = ({ activeMood, currentTrack, onPlayTrack }: ContentSecti
           {kidsTracks.map(track => (
             <TrackCard key={track.id} track={track} isPlaying={currentTrack?.id === track.id} onPlay={onPlayTrack} />
           ))}
-          <button className="glass-2 px-5 py-3 rounded-full text-cream text-sm whitespace-nowrap flex-shrink-0">
+          <button
+            onClick={() => navigate("/kids")}
+            className="glass-2 px-5 py-3 rounded-full text-cream text-sm whitespace-nowrap flex-shrink-0 hover:bg-accent/20 transition-colors"
+          >
             Enter Kids Mode
           </button>
         </div>
