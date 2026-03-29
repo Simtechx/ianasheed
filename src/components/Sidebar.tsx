@@ -1,5 +1,6 @@
 import { Home, TrendingUp, Sparkles, Users, Library, Globe, Heart, Clock, Baby } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { useSidebar } from "@/contexts/SidebarContext";
 
 const navItems = [
   { icon: Home, label: "Home", path: "/" },
