@@ -19,6 +19,7 @@ const SectionHeader = ({ eyebrow, title, gold }: { eyebrow: string; title: strin
 );
 
 const ContentSections = ({ activeMood, currentTrack, onPlayTrack }: ContentSectionsProps) => {
+  const navigate = useNavigate();
   const filteredTracks = activeMood
     ? tracks.filter(t => t.mood.some(m => m.toLowerCase() === activeMood.toLowerCase()))
     : tracks;
