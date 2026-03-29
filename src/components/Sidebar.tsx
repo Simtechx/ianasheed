@@ -20,6 +20,9 @@ const personalItems = [
 const Sidebar = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const { isOpen } = useSidebar();
+
+  if (!isOpen) return null;
 
   const renderItem = ({ icon: Icon, label, path }: typeof navItems[0]) => {
     const isActive = pathname === path;
