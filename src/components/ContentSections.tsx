@@ -1,6 +1,7 @@
 import { Track, tracks, artists, collections, languages } from "@/data/mockData";
 import TrackCard from "./TrackCard";
 import { Play } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 interface ContentSectionsProps {
   activeMood: string | null;
