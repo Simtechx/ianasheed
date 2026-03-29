@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import TopBar from "@/components/TopBar";
 import Sidebar from "@/components/Sidebar";
 import HeroSection from "@/components/HeroSection";
@@ -21,31 +22,24 @@ const Index = () => {
     }
   };
 
+  const handleClosePlayer = () => {
+    setCurrentTrack(null);
+    setIsPlaying(false);
+  };
+
   return (
     <div className="min-h-screen bg-background grain-overlay">
       <TopBar />
       <Sidebar />
 
-      <main
-        className="pt-14 md:pl-[200px]"
-        style={{ paddingBottom: currentTrack ? 140 : 70 }}
-      >
+      <main className="pt-14 md:pl-[200px]" style={{ paddingBottom: currentTrack ? 140 : 70 }}>
         <HeroSection activeMood={activeMood} onMoodChange={setActiveMood} />
-
         <div className="px-4 md:px-10 py-7">
-          <ContentSections
-            activeMood={activeMood}
-            currentTrack={currentTrack}
-            onPlayTrack={handlePlayTrack}
-          />
+          <ContentSections activeMood={activeMood} currentTrack={currentTrack} onPlayTrack={handlePlayTrack} />
         </div>
       </main>
 
-      <AudioPlayer
-        track={currentTrack}
-        isPlaying={isPlaying}
-        onTogglePlay={() => setIsPlaying(!isPlaying)}
-      />
+      <AudioPlayer track={currentTrack} isPlaying={isPlaying} onTogglePlay={() => setIsPlaying(!isPlaying)} onClose={handleClosePlayer} />
       <MobileTabBar hasPlayer={!!currentTrack} />
     </div>
   );

@@ -1,16 +1,17 @@
 import { Compass, Search, Library, Baby, User } from "lucide-react";
-import { useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 
 const tabs = [
-  { icon: Compass, label: "Discover", id: "discover" },
-  { icon: Search, label: "Search", id: "search" },
-  { icon: Library, label: "Library", id: "library" },
-  { icon: Baby, label: "Kids", id: "kids" },
-  { icon: User, label: "Profile", id: "profile" },
+  { icon: Compass, label: "Discover", path: "/" },
+  { icon: Search, label: "Search", path: "/popular" },
+  { icon: Library, label: "Library", path: "/collections" },
+  { icon: Baby, label: "Kids", path: "/kids" },
+  { icon: User, label: "Profile", path: "/favourites" },
 ];
 
 const MobileTabBar = ({ hasPlayer }: { hasPlayer: boolean }) => {
-  const [active, setActive] = useState("discover");
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   return (
     <nav
@@ -22,17 +23,20 @@ const MobileTabBar = ({ hasPlayer }: { hasPlayer: boolean }) => {
         borderTop: "1px solid rgba(155,125,255,0.08)",
       }}
     >
-      {tabs.map(({ icon: Icon, label, id }) => (
-        <button
-          key={id}
-          onClick={() => setActive(id)}
-          className="flex flex-col items-center gap-0.5 py-1 min-w-[56px]"
-        >
-          {active === id && <span className="w-1 h-1 rounded-full bg-gold mb-0.5" />}
-          <Icon className={`w-5 h-5 ${active === id ? "text-cream" : "text-muted-foreground"}`} />
-          <span className={`text-[10px] ${active === id ? "text-cream" : "text-muted-foreground"}`}>{label}</span>
-        </button>
-      ))}
+      {tabs.map(({ icon: Icon, label, path }) => {
+        const isActive = pathname === path;
+        return (
+          <button
+            key={path}
+            onClick={() => navigate(path)}
+            className="flex flex-col items-center gap-0.5 py-1 min-w-[56px]"
+          >
+            {isActive && <span className="w-1 h-1 rounded-full bg-gold mb-0.5" />}
+            <Icon className={`w-5 h-5 ${isActive ? "text-cream" : "text-muted-foreground"}`} />
+            <span className={`text-[10px] ${isActive ? "text-cream" : "text-muted-foreground"}`}>{label}</span>
+          </button>
+        );
+      })}
     </nav>
   );
 };
