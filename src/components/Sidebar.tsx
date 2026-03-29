@@ -1,5 +1,6 @@
 import { Home, TrendingUp, Sparkles, Users, Library, Globe, Heart, Clock, Baby } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { useSidebar } from "@/contexts/SidebarContext";
 
 const navItems = [
   { icon: Home, label: "Home", path: "/" },
@@ -19,6 +20,9 @@ const personalItems = [
 const Sidebar = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const { isOpen } = useSidebar();
+
+  if (!isOpen) return null;
 
   const renderItem = ({ icon: Icon, label, path }: typeof navItems[0]) => {
     const isActive = pathname === path;

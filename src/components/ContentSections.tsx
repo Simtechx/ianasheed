@@ -1,6 +1,7 @@
 import { Track, tracks, artists, collections, languages } from "@/data/mockData";
 import TrackCard from "./TrackCard";
 import { Play } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 interface ContentSectionsProps {
   activeMood: string | null;
@@ -18,6 +19,7 @@ const SectionHeader = ({ eyebrow, title, gold }: { eyebrow: string; title: strin
 );
 
 const ContentSections = ({ activeMood, currentTrack, onPlayTrack }: ContentSectionsProps) => {
+  const navigate = useNavigate();
   const filteredTracks = activeMood
     ? tracks.filter(t => t.mood.some(m => m.toLowerCase() === activeMood.toLowerCase()))
     : tracks;
@@ -143,7 +145,10 @@ const ContentSections = ({ activeMood, currentTrack, onPlayTrack }: ContentSecti
           {kidsTracks.map(track => (
             <TrackCard key={track.id} track={track} isPlaying={currentTrack?.id === track.id} onPlay={onPlayTrack} />
           ))}
-          <button className="glass-2 px-5 py-3 rounded-full text-cream text-sm whitespace-nowrap flex-shrink-0">
+          <button
+            onClick={() => navigate("/kids")}
+            className="glass-2 px-5 py-3 rounded-full text-cream text-sm whitespace-nowrap flex-shrink-0 hover:bg-accent/20 transition-colors"
+          >
             Enter Kids Mode
           </button>
         </div>
