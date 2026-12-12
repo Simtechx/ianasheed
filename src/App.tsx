@@ -1,45 +1,61 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { lazy, Suspense } from "react";
+import { ThemeProvider } from "next-themes";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Index from "./pages/Index.tsx";
-import NotFound from "./pages/NotFound.tsx";
-import BrowseLayout from "@/components/BrowseLayout";
-import {
-  PopularPage,
-  NewPage,
-  ArtistsPage,
-  CollectionsPage,
-  LanguagesPage,
-  FavouritesPage,
-  RecentPage,
-  KidsPage,
-} from "./pages/BrowsePages";
+import { LibraryProvider } from "@/contexts/LibraryContext";
+import { SidebarProvider } from "@/contexts/SidebarContext";
+import { PlayerProvider } from "@/contexts/PlayerContext";
+import AppShell from "@/components/AppShell";
 
-const queryClient = new QueryClient();
+const HomePage = lazy(() => import("./pages/HomePage"));
+const SearchPage = lazy(() => import("./pages/SearchPage"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+const PopularPage = lazy(() => import("./pages/BrowsePages").then((m) => ({ default: m.PopularPage })));
+const NewPage = lazy(() => import("./pages/BrowsePages").then((m) => ({ default: m.NewPage })));
+const ArtistsPage = lazy(() => import("./pages/BrowsePages").then((m) => ({ default: m.ArtistsPage })));
+const CollectionsPage = lazy(() =>
+  import("./pages/BrowsePages").then((m) => ({ default: m.CollectionsPage })),
+);
+const LanguagesPage = lazy(() => import("./pages/BrowsePages").then((m) => ({ default: m.LanguagesPage })));
+const FavouritesPage = lazy(() => import("./pages/BrowsePages").then((m) => ({ default: m.FavouritesPage })));
+const RecentPage = lazy(() => import("./pages/BrowsePages").then((m) => ({ default: m.RecentPage })));
+const KidsPage = lazy(() => import("./pages/BrowsePages").then((m) => ({ default: m.KidsPage })));
+
+const RouteFallback = () => (
+  <div className="px-4 py-16 text-center text-sm text-muted-foreground">Loading…</div>
+);
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/popular" element={<BrowseLayout>{({ currentTrack, onPlay }) => <PopularPage currentTrack={currentTrack} onPlay={onPlay} />}</BrowseLayout>} />
-          <Route path="/new" element={<BrowseLayout>{({ currentTrack, onPlay }) => <NewPage currentTrack={currentTrack} onPlay={onPlay} />}</BrowseLayout>} />
-          <Route path="/artists" element={<BrowseLayout>{() => <ArtistsPage />}</BrowseLayout>} />
-          <Route path="/collections" element={<BrowseLayout>{() => <CollectionsPage />}</BrowseLayout>} />
-          <Route path="/languages" element={<BrowseLayout>{({ currentTrack, onPlay }) => <LanguagesPage currentTrack={currentTrack} onPlay={onPlay} />}</BrowseLayout>} />
-          <Route path="/favourites" element={<BrowseLayout>{() => <FavouritesPage />}</BrowseLayout>} />
-          <Route path="/recent" element={<BrowseLayout>{() => <RecentPage />}</BrowseLayout>} />
-          <Route path="/kids" element={<BrowseLayout>{({ currentTrack, onPlay }) => <KidsPage currentTrack={currentTrack} onPlay={onPlay} />}</BrowseLayout>} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} storageKey="ianasheed-theme">
+    <LibraryProvider>
+      <PlayerProvider>
+        <SidebarProvider>
+          <TooltipProvider>
+            <BrowserRouter>
+              <Suspense fallback={<RouteFallback />}>
+                <Routes>
+                  <Route element={<AppShell />}>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/search" element={<SearchPage />} />
+                    <Route path="/popular" element={<PopularPage />} />
+                    <Route path="/new" element={<NewPage />} />
+                    <Route path="/artists" element={<ArtistsPage />} />
+                    <Route path="/collections" element={<CollectionsPage />} />
+                    <Route path="/languages" element={<LanguagesPage />} />
+                    <Route path="/favourites" element={<FavouritesPage />} />
+                    <Route path="/recent" element={<RecentPage />} />
+                    <Route path="/kids" element={<KidsPage />} />
+                    <Route path="*" element={<NotFound />} />
+                  </Route>
+                </Routes>
+              </Suspense>
+            </BrowserRouter>
+          </TooltipProvider>
+        </SidebarProvider>
+      </PlayerProvider>
+    </LibraryProvider>
+  </ThemeProvider>
 );
 
 export default App;

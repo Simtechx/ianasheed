@@ -1,129 +1,224 @@
-import { tracks, artists, collections, languages as langData } from "@/data/mockData";
-import type { Track } from "@/data/mockData";
+import type { ReactNode } from "react";
+import { useNavigate } from "react-router-dom";
+import { tracks, artists, collections, languages as langData, onePerAlbum } from "@/data/mockData";
 import TrackCard from "@/components/TrackCard";
+import CollectionCard from "@/components/CollectionCard";
+import { useLibrary } from "@/contexts/LibraryContext";
+import { usePlayer } from "@/contexts/PlayerContext";
+import { useSidebar } from "@/contexts/SidebarContext";
+import { mediaUrl } from "@/lib/media";
 
-interface PageShellProps {
-  eyebrow: string;
-  title: string;
-  children: React.ReactNode;
+function formatPlayedAt(ts: number) {
+  const diff = Date.now() - ts;
+  const mins = Math.floor(diff / 60000);
+  if (mins < 1) return "Just now";
+  if (mins < 60) return `${mins}m ago`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  if (days < 7) return `${days}d ago`;
+  return new Date(ts).toLocaleDateString();
 }
 
-const PageShell = ({ eyebrow, title, children }: PageShellProps) => (
-  <div className="px-4 md:px-10 py-8">
-    <div className="mb-6">
-      <div className="text-[11px] uppercase tracking-[1.5px] text-gold font-medium mb-1">{eyebrow}</div>
-      <h1 className="text-cream text-2xl md:text-3xl font-light">{title}</h1>
-    </div>
-    {children}
-  </div>
-);
-
-export const PopularPage = ({ currentTrack, onPlay }: { currentTrack: Track | null; onPlay: (t: Track) => void }) => (
-  <PageShell eyebrow="Top Anasheed" title="Popular">
-    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-      {tracks.filter(t => t.category === "general").map(t => (
-        <TrackCard key={t.id} track={t} isPlaying={currentTrack?.id === t.id} onPlay={onPlay} />
-      ))}
-    </div>
-  </PageShell>
-);
-
-export const NewPage = ({ currentTrack, onPlay }: { currentTrack: Track | null; onPlay: (t: Track) => void }) => (
-  <PageShell eyebrow="Latest Additions" title="New">
-    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-      {[...tracks].reverse().map(t => (
-        <TrackCard key={t.id} track={t} isPlaying={currentTrack?.id === t.id} onPlay={onPlay} />
-      ))}
-    </div>
-  </PageShell>
-);
-
-export const ArtistsPage = () => (
-  <PageShell eyebrow="Discover" title="Artists">
-    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-6">
-      {artists.map(artist => (
-        <div key={artist.id} className="text-center card-hover cursor-pointer">
-          <div className="w-[72px] h-[72px] rounded-full mx-auto glass-2 flex items-center justify-center mb-2">
-            <span className="text-2xl font-serif text-cream opacity-60">{artist.initial}</span>
-          </div>
-          <div className="text-xs text-cream truncate">{artist.name}</div>
-          <div className="text-[11px] text-muted-foreground">{artist.trackCount} tracks</div>
-        </div>
-      ))}
-    </div>
-  </PageShell>
-);
-
-export const CollectionsPage = () => (
-  <PageShell eyebrow="Curated & Personal" title="Collections">
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-      {collections.map(col => (
-        <div
-          key={col.id}
-          className="h-[130px] rounded-2xl relative overflow-hidden card-hover cursor-pointer"
-          style={{ background: col.gradient }}
-        >
-          {col.type === "curated" && (
-            <span className="absolute top-2 right-2 text-[10px] text-gold font-medium">Curated</span>
-          )}
-          <div className="absolute bottom-0 left-0 right-0 p-3">
-            <div className="text-cream text-sm font-medium">{col.name}</div>
-            <div className="text-[11px] text-muted-foreground">{col.trackCount} tracks · {col.mood[0]}</div>
-          </div>
-        </div>
-      ))}
-    </div>
-  </PageShell>
-);
-
-export const LanguagesPage = ({ currentTrack, onPlay }: { currentTrack: Track | null; onPlay: (t: Track) => void }) => (
-  <PageShell eyebrow="Browse by" title="Languages">
-    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mb-10">
-      {langData.map(lang => (
-        <div
-          key={lang.name}
-          className="h-[90px] rounded-xl relative overflow-hidden card-hover cursor-pointer"
-          style={{ background: "linear-gradient(135deg, #2D1F45, #3D2A5C)" }}
-        >
-          <div className="absolute bottom-0 left-0 p-3">
-            <div className="text-cream text-sm font-medium">{lang.name}</div>
-            <div className="text-[10px] text-muted-foreground">{lang.arabicName} · {lang.trackCount} tracks</div>
-          </div>
-        </div>
-      ))}
-    </div>
-  </PageShell>
-);
-
-export const FavouritesPage = () => (
-  <PageShell eyebrow="Your Library" title="Favourites">
-    <div className="glass-1 p-8 rounded-2xl text-center">
-      <div className="text-muted-foreground text-sm">No favourites yet. Tap the heart on any track to save it here.</div>
-    </div>
-  </PageShell>
-);
-
-export const RecentPage = () => (
-  <PageShell eyebrow="Listening History" title="Recent">
-    <div className="glass-1 p-8 rounded-2xl text-center">
-      <div className="text-muted-foreground text-sm">Your recently played tracks will appear here.</div>
-    </div>
-  </PageShell>
-);
-
-export const KidsPage = ({ currentTrack, onPlay }: { currentTrack: Track | null; onPlay: (t: Track) => void }) => {
-  const kidsTracks = tracks.filter(t => t.category === "kids");
+const PageShell = ({ eyebrow, title, children }: { eyebrow: string; title: string; children: ReactNode }) => {
+  const { isOpen } = useSidebar();
   return (
-    <PageShell eyebrow="Safe & Joyful" title="Kids Mode">
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-        {kidsTracks.map(t => (
-          <TrackCard key={t.id} track={t} isPlaying={currentTrack?.id === t.id} onPlay={onPlay} />
+    <div
+      className={`px-4 sm:px-6 md:px-10 py-6 sm:py-8 max-w-[1600px] transition-all duration-300 ${
+        isOpen ? "md:ml-[200px]" : ""
+      }`}
+    >
+      <div className="mb-5 sm:mb-6">
+        <div className="text-[11px] uppercase tracking-[1.5px] text-gold font-medium mb-1">{eyebrow}</div>
+        <h1 className="text-cream text-xl sm:text-2xl md:text-3xl font-light">{title}</h1>
+      </div>
+      {children}
+    </div>
+  );
+};
+
+const TrackGrid = ({ items }: { items: ReturnType<typeof onePerAlbum> }) => {
+  const { currentTrack, playTrack } = usePlayer();
+  return (
+    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
+      {items.map((t) => (
+        <TrackCard key={t.id} track={t} isPlaying={currentTrack?.id === t.id} onPlay={playTrack} variant="grid" />
+      ))}
+    </div>
+  );
+};
+
+export const PopularPage = () => (
+  <PageShell eyebrow="Top Anasheed" title="Popular">
+    <TrackGrid items={onePerAlbum(tracks.filter((t) => t.category === "general")).slice(0, 60)} />
+  </PageShell>
+);
+
+export const NewPage = () => {
+  const newTracks = onePerAlbum(tracks.filter((t) => t.category === "new"));
+  const items = newTracks.length ? newTracks : onePerAlbum(tracks).slice(0, 60);
+  return (
+    <PageShell eyebrow="Latest Additions" title="New">
+      <TrackGrid items={items} />
+    </PageShell>
+  );
+};
+
+export const ArtistsPage = () => {
+  const navigate = useNavigate();
+  return (
+    <PageShell eyebrow="Discover" title="Artists">
+      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-6">
+        {artists.map((artist) => (
+          <button
+            key={artist.id}
+            type="button"
+            className="text-center card-hover"
+            onClick={() => navigate(`/search?q=${encodeURIComponent(artist.name)}`)}
+          >
+            <div className="w-[72px] h-[72px] rounded-full mx-auto glass-2 flex items-center justify-center mb-2">
+              <span className="text-2xl font-serif text-cream opacity-60">{artist.initial}</span>
+            </div>
+            <div className="text-xs text-cream truncate">{artist.name}</div>
+            <div className="text-[11px] text-muted-foreground">{artist.trackCount} tracks</div>
+          </button>
         ))}
       </div>
-      {kidsTracks.length === 0 && (
+    </PageShell>
+  );
+};
+
+export const CollectionsPage = () => {
+  const navigate = useNavigate();
+  return (
+    <PageShell eyebrow="Curated & Personal" title="Collections">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        {collections.map((col) => (
+          <CollectionCard
+            key={col.id}
+            collection={col}
+            className="h-[140px]"
+            onClick={() => navigate(`/search?q=${encodeURIComponent(col.mood[0] || col.name)}`)}
+          />
+        ))}
+      </div>
+    </PageShell>
+  );
+};
+
+export const LanguagesPage = () => (
+  <PageShell eyebrow="Browse by" title="Languages">
+    <div className="space-y-10">
+      {langData.map((lang) => {
+        const items = onePerAlbum(tracks.filter((t) => t.language === lang.name)).slice(0, 30);
+        return (
+          <div key={lang.name}>
+            <div className="mb-4 flex items-end justify-between gap-4">
+              <div>
+                <div className="text-cream text-lg">{lang.name}</div>
+                <div className="text-[11px] text-muted-foreground">
+                  {lang.arabicName} · {lang.trackCount} tracks
+                </div>
+              </div>
+            </div>
+            <TrackGrid items={items} />
+          </div>
+        );
+      })}
+    </div>
+  </PageShell>
+);
+
+export const FavouritesPage = () => {
+  const { favouriteTracks } = useLibrary();
+  return (
+    <PageShell eyebrow="Your Library" title="Favourites">
+      {favouriteTracks.length === 0 ? (
+        <div className="glass-1 p-8 rounded-2xl text-center">
+          <div className="text-muted-foreground text-sm">
+            No favourites yet. Tap the heart on any track to save it here.
+          </div>
+        </div>
+      ) : (
+        <TrackGrid items={favouriteTracks} />
+      )}
+    </PageShell>
+  );
+};
+
+export const RecentPage = () => {
+  const { recentTracks, recent, clearRecent } = useLibrary();
+  const { currentTrack, playTrack } = usePlayer();
+  return (
+    <PageShell eyebrow="Listening History" title="Recent">
+      {recentTracks.length === 0 ? (
+        <div className="glass-1 p-8 rounded-2xl text-center">
+          <div className="text-muted-foreground text-sm">
+            Your recently played tracks will appear here.
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="text-[11px] text-muted-foreground">
+              {recentTracks.length} play{recentTracks.length === 1 ? "" : "s"} logged
+            </div>
+            <button
+              type="button"
+              onClick={clearRecent}
+              className="text-[11px] text-muted-foreground hover:text-cream transition-colors"
+            >
+              Clear history
+            </button>
+          </div>
+          <div className="space-y-2">
+            {recentTracks.map((track, index) => {
+              const playedAt = recent[index]?.playedAt;
+              return (
+                <button
+                  key={`${track.id}-${playedAt ?? index}`}
+                  type="button"
+                  onClick={() => playTrack(track)}
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors ${
+                    currentTrack?.id === track.id ? "bg-accent/15" : "hover:bg-accent/10"
+                  }`}
+                >
+                  <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 glass-2 flex items-center justify-center">
+                    {mediaUrl(track.coverKey) ? (
+                      <img src={mediaUrl(track.coverKey)!} alt="" className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="text-sm font-serif text-cream opacity-50">{track.title.charAt(0)}</span>
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[13px] text-cream truncate">{track.title}</div>
+                    <div className="text-[11px] text-muted-foreground truncate">{track.artist}</div>
+                  </div>
+                  {playedAt ? (
+                    <div className="text-[10px] text-muted-foreground flex-shrink-0">
+                      {formatPlayedAt(playedAt)}
+                    </div>
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </PageShell>
+  );
+};
+
+export const KidsPage = () => {
+  const kidsTracks = onePerAlbum(tracks.filter((t) => t.category === "kids"));
+  return (
+    <PageShell eyebrow="Safe & Joyful" title="Kids Mode">
+      {kidsTracks.length === 0 ? (
         <div className="glass-1 p-8 rounded-2xl text-center">
           <div className="text-muted-foreground text-sm">Kids content coming soon!</div>
         </div>
+      ) : (
+        <TrackGrid items={kidsTracks} />
       )}
     </PageShell>
   );

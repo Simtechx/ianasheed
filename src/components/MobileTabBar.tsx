@@ -1,33 +1,29 @@
-import { Compass, Search, Library, Baby, User } from "lucide-react";
+import { Compass, Search, Library, Shapes, Heart } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 
 const tabs = [
-  { icon: Compass, label: "Discover", path: "/" },
-  { icon: Search, label: "Search", path: "/popular" },
-  { icon: Library, label: "Library", path: "/collections" },
-  { icon: Baby, label: "Kids", path: "/kids" },
-  { icon: User, label: "Profile", path: "/favourites" },
+  { icon: Compass, label: "Home", path: "/" },
+  { icon: Search, label: "Search", path: "/search" },
+  { icon: Library, label: "Collections", path: "/collections" },
+  { icon: Shapes, label: "Kids", path: "/kids" },
+  { icon: Heart, label: "Favourites", path: "/favourites" },
 ];
 
-const MobileTabBar = ({ hasPlayer }: { hasPlayer: boolean }) => {
+const MobileTabBar = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
   return (
     <nav
-      className="fixed left-0 right-0 z-40 flex items-center justify-around h-14 md:hidden"
-      style={{
-        bottom: hasPlayer ? 70 : 0,
-        background: "rgba(26,16,37,0.92)",
-        backdropFilter: "blur(20px)",
-        borderTop: "1px solid rgba(155,125,255,0.08)",
-      }}
+      className="fixed left-0 right-0 bottom-0 z-40 flex items-center justify-around h-14 md:hidden chrome-surface-strong border-t"
+      aria-label="Mobile navigation"
     >
       {tabs.map(({ icon: Icon, label, path }) => {
         const isActive = pathname === path;
         return (
           <button
             key={path}
+            type="button"
             onClick={() => navigate(path)}
             className="flex flex-col items-center gap-0.5 py-1 min-w-[56px]"
           >

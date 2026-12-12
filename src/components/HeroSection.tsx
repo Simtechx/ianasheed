@@ -1,57 +1,170 @@
 import { useState } from "react";
 import { moods } from "@/data/mockData";
+import { useNavigate } from "react-router-dom";
+import { useSidebar } from "@/contexts/SidebarContext";
 
 interface HeroSectionProps {
   activeMood: string | null;
   onMoodChange: (mood: string | null) => void;
+  onStartListening?: () => void;
 }
 
-const HeroSection = ({ activeMood, onMoodChange }: HeroSectionProps) => {
+/** Beach / ocean loop from JumEdits intro — light wash behind hero. */
+const INTRO_WEBM = "/intro/beach-intro.webm";
+const INTRO_MP4 = "/intro/beach-intro.mp4";
+const INTRO_POSTER = "/intro/beach-intro.webp";
+
+const HERO_SLOGANS = [
+  {
+    before: "Listen to what ",
+    emphasis: "moves",
+    after: " your soul",
+  },
+  {
+    before: "Find peace in every ",
+    emphasis: "note",
+    after: "",
+  },
+  {
+    before: "Let every ",
+    emphasis: "anasheed",
+    after: " inspire you",
+  },
+] as const;
+
+const HERO_SUBCOPY = [
+  "A beautiful collection of vocal-only Anasheed to uplift the heart and soothe the soul.",
+  "Discover a world of soulful, vocal-only Anasheed filled with meaningful words and uplifting reminders.",
+  "A carefully curated selection of Anasheed — heartfelt vocals, beautiful words, and spiritual inspiration.",
+] as const;
+
+const HeroSection = ({ activeMood, onMoodChange, onStartListening }: HeroSectionProps) => {
+  const navigate = useNavigate();
+  const { isOpen } = useSidebar();
+  const [slogan] = useState(
+    () => HERO_SLOGANS[Math.floor(Math.random() * HERO_SLOGANS.length)],
+  );
+  const [subcopy] = useState(
+    () => HERO_SUBCOPY[Math.floor(Math.random() * HERO_SUBCOPY.length)],
+  );
+
   return (
-    <section className="relative overflow-hidden">
-      {/* Background layers */}
-      <div className="absolute inset-0" style={{ background: "#1A1025" }}>
-        <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 30% 40%, rgba(75,51,102,0.7) 0%, transparent 70%)" }} />
-        <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 80% 60%, rgba(45,31,69,0.5) 0%, transparent 60%)" }} />
-        <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 60% 10%, rgba(155,125,255,0.15) 0%, transparent 50%)" }} />
-        {/* Arabic watermark */}
-        <div className="absolute right-10 top-1/2 -translate-y-1/2 text-[180px] font-serif pointer-events-none select-none" style={{ opacity: 0.025, color: "hsl(var(--cream))" }}>
+    <section className="relative w-full overflow-hidden min-h-[420px] md:min-h-[460px]">
+      {/* Full-bleed background (runs under sidebar) */}
+      <div className="absolute inset-0">
+        <div className="absolute inset-0" style={{ background: "var(--hero-base)" }} />
+
+        <video
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          poster={INTRO_POSTER}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden
+        >
+          <source src={INTRO_WEBM} type="video/webm" />
+          <source src={INTRO_MP4} type="video/mp4" />
+        </video>
+
+        {/* Overall tint */}
+        <div
+          className="absolute inset-0 dark:hidden"
+          style={{
+            background:
+              "linear-gradient(165deg, rgba(235,228,244,0.45) 0%, rgba(235,228,244,0.28) 50%, rgba(235,228,244,0.55) 100%)",
+          }}
+        />
+        <div
+          className="absolute inset-0 hidden dark:block"
+          style={{
+            background:
+              "linear-gradient(165deg, rgba(26,16,37,0.55) 0%, rgba(26,16,37,0.48) 40%, rgba(26,16,37,0.72) 100%)",
+          }}
+        />
+
+        {/* Stronger left scrim so copy stays readable over foam */}
+        <div
+          className="absolute inset-0 dark:hidden"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(236,230,245,0.88) 0%, rgba(236,230,245,0.72) 38%, rgba(236,230,245,0.28) 62%, transparent 78%)",
+          }}
+        />
+        <div
+          className="absolute inset-0 hidden dark:block"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(26,16,37,0.78) 0%, rgba(26,16,37,0.55) 40%, rgba(26,16,37,0.2) 65%, transparent 80%)",
+          }}
+        />
+
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse at 28% 35%, var(--hero-orb-1) 0%, transparent 65%), radial-gradient(ellipse at 85% 70%, var(--hero-orb-3) 0%, transparent 55%)",
+          }}
+        />
+
+        {/* Arabic calligraphy watermark */}
+        <div
+          className="pointer-events-none select-none absolute right-[2%] md:right-[5%] top-1/2 -translate-y-[48%] font-arabic leading-none"
+          style={{
+            fontSize: "clamp(110px, 18vw, 200px)",
+            opacity: 0.28,
+            color: "hsl(var(--cream))",
+            textShadow: "0 2px 28px rgba(255,255,255,0.35), 0 0 40px rgba(0,0,0,0.2)",
+          }}
+          aria-hidden
+        >
           أناشيد
         </div>
-        {/* Floating orbs */}
-        <div className="orb w-64 h-64 absolute -top-20 left-1/4" style={{ background: "radial-gradient(circle, rgba(155,125,255,0.2) 0%, transparent 70%)" }} />
-        <div className="orb w-48 h-48 absolute bottom-10 right-1/4" style={{ background: "radial-gradient(circle, rgba(75,51,102,0.3) 0%, transparent 70%)", animationDelay: "4s" }} />
       </div>
 
-      {/* Hero Content */}
-      <div className="relative z-10 pt-14 pb-8 md:pt-14 md:pb-12 px-4 md:px-10">
+      {/* Hero content inset so sidebar never clips copy (md+ only) */}
+      <div
+        className={`relative z-10 pt-14 pb-8 md:pt-16 md:pb-12 pr-4 md:pr-10 pl-4 transition-[padding] duration-300 ${
+          isOpen ? "md:pl-[240px]" : "md:pl-10"
+        }`}
+      >
         <div className="max-w-[560px]">
-          <div className="text-[11px] uppercase tracking-[2px] text-gold font-medium mb-4">
+          <div className="hero-eyebrow text-[11px] uppercase tracking-[2px] text-gold font-semibold mb-4">
             Your spiritual sanctuary
           </div>
-          <h1 className="text-cream text-[28px] md:text-[36px] font-light leading-[1.2] mb-4">
-            Listen to what <em className="italic">moves</em> your soul
+          <h1 className="hero-headline text-cream text-[28px] md:text-[36px] font-medium leading-[1.2] mb-4">
+            {slogan.before}
+            <em className="italic font-normal">{slogan.emphasis}</em>
+            {slogan.after}
           </h1>
-          <p className="text-muted-foreground text-sm leading-relaxed mb-8 max-w-[400px]">
-            A curated world of Anasheed — peaceful, uplifting, and spiritually grounding.
+          <p className="hero-subcopy text-sm leading-relaxed mb-8 max-w-[440px] text-muted-foreground">
+            {subcopy}
           </p>
           <div className="flex gap-3 flex-wrap">
-            <button className="bg-cream text-background px-6 py-2.5 rounded-full text-sm font-medium transition-transform active:scale-[0.98] hover:bg-cream-soft">
+            <button
+              type="button"
+              onClick={onStartListening}
+              className="bg-cream text-background px-6 py-2.5 rounded-full text-sm font-medium transition-transform active:scale-[0.98] hover:bg-cream-soft shadow-sm"
+            >
               Start Listening
             </button>
-            <button className="glass-2 text-cream px-6 py-2.5 rounded-full text-sm font-medium transition-transform active:scale-[0.98]">
+            <button
+              type="button"
+              onClick={() => navigate("/collections")}
+              className="glass-2 text-cream px-6 py-2.5 rounded-full text-sm font-medium transition-transform active:scale-[0.98] border border-white/50"
+            >
               Browse Collections
             </button>
           </div>
         </div>
 
-        {/* Mood Pills */}
         <div className="mt-10 flex gap-2 overflow-x-auto pb-2 no-scrollbar">
           {moods.map((mood) => (
             <button
               key={mood}
               onClick={() => onMoodChange(activeMood === mood ? null : mood)}
-              className={`mood-pill ${activeMood === mood ? "mood-pill-active" : "mood-pill-inactive"}`}
+              className={`mood-pill mood-pill-hero ${activeMood === mood ? "mood-pill-active" : "mood-pill-inactive"}`}
             >
               {mood}
             </button>

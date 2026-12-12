@@ -12,6 +12,16 @@ dist
 dist-ssr
 *.local
 
+# Env / secrets (MEGA S4 keys, etc.)
+.env
+.env.local
+.env.*.local
+.env.*
+!.env.example
+
+# Bucket listing dump (regenerate with rclone → scripts/build-catalog.mjs)
+scripts/bucket-lsf.txt
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
