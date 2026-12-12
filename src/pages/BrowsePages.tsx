@@ -6,7 +6,7 @@ import CollectionCard from "@/components/CollectionCard";
 import { useLibrary } from "@/contexts/LibraryContext";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useSidebar } from "@/contexts/SidebarContext";
-import { mediaUrl } from "@/lib/media";
+import CoverImage from "@/components/CoverImage";
 
 function formatPlayedAt(ts: number) {
   const diff = Date.now() - ts;
@@ -183,12 +183,14 @@ export const RecentPage = () => {
                     currentTrack?.id === track.id ? "bg-accent/15" : "hover:bg-accent/10"
                   }`}
                 >
-                  <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 glass-2 flex items-center justify-center">
-                    {mediaUrl(track.coverKey) ? (
-                      <img src={mediaUrl(track.coverKey)!} alt="" className="w-full h-full object-cover" />
-                    ) : (
-                      <span className="text-sm font-serif text-cream opacity-50">{track.title.charAt(0)}</span>
-                    )}
+                  <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 glass-2 flex items-center justify-center relative">
+                    <CoverImage
+                      coverKey={track.coverKey}
+                      className="w-full h-full object-cover"
+                      fallback={
+                        <span className="text-sm font-serif text-cream opacity-50">{track.title.charAt(0)}</span>
+                      }
+                    />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="text-[13px] text-cream truncate">{track.title}</div>

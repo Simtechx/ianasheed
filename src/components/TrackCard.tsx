@@ -1,6 +1,6 @@
 import { Heart, Play } from "lucide-react";
 import { Track } from "@/data/mockData";
-import { mediaUrl } from "@/lib/media";
+import CoverImage from "@/components/CoverImage";
 import { useLibrary } from "@/contexts/LibraryContext";
 
 interface TrackCardProps {
@@ -24,8 +24,12 @@ const TrackCard = ({ track, isPlaying, onPlay, variant = "rail" }: TrackCardProp
   const liked = isFavourite(track.id);
   const gradientIndex =
     parseInt(track.id.replace(/\D/g, "").slice(0, 4) || "0", 16) % artGradients.length;
-  const coverSrc = mediaUrl(track.coverKey);
   const fallbackGlyph = (track.artist.replace(/^[^a-zA-Z\u0600-\u06FF]+/, "").charAt(0) || "ن").toUpperCase();
+  const glyphFallback = (
+    <span className="absolute inset-0 flex items-center justify-center text-4xl sm:text-5xl font-serif opacity-30 text-cream select-none">
+      {fallbackGlyph}
+    </span>
+  );
 
   return (
     <div
@@ -42,18 +46,11 @@ const TrackCard = ({ track, isPlaying, onPlay, variant = "rail" }: TrackCardProp
           boxShadow: "inset 0 1px 0 var(--glass-inset), var(--chrome-shadow)",
         }}
       >
-        {coverSrc ? (
-          <img
-            src={coverSrc}
-            alt=""
-            className="absolute inset-0 w-full h-full object-cover"
-            loading="lazy"
-          />
-        ) : (
-          <span className="absolute inset-0 flex items-center justify-center text-4xl sm:text-5xl font-serif opacity-30 text-cream select-none">
-            {fallbackGlyph}
-          </span>
-        )}
+        <CoverImage
+          coverKey={track.coverKey}
+          className="absolute inset-0 w-full h-full object-cover"
+          fallback={glyphFallback}
+        />
 
         {isPlaying ? (
           <div

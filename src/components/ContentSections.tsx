@@ -1,7 +1,7 @@
 import { Track, tracks, artists, collections, languages, onePerAlbum } from "@/data/mockData";
 import TrackRowSlider from "./TrackRowSlider";
 import CollectionCard from "./CollectionCard";
-import { mediaUrl } from "@/lib/media";
+import CoverImage from "@/components/CoverImage";
 import { useNavigate } from "react-router-dom";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
@@ -73,11 +73,11 @@ const ContentSections = ({ activeMood, currentTrack, onPlayTrack }: ContentSecti
               className="w-[120px] h-[120px] rounded-2xl flex items-center justify-center flex-shrink-0 overflow-hidden"
               style={{ background: "linear-gradient(135deg, #3D2A5C, #5A4578)" }}
             >
-              {mediaUrl(dailyPick.coverKey) ? (
-                <img src={mediaUrl(dailyPick.coverKey)} alt="" className="w-full h-full object-cover" />
-              ) : (
-                <span className="text-5xl font-serif opacity-30 text-cream">ح</span>
-              )}
+              <CoverImage
+                coverKey={dailyPick.coverKey}
+                className="w-full h-full object-cover"
+                fallback={<span className="text-5xl font-serif opacity-30 text-cream">ح</span>}
+              />
             </div>
             <div>
               <div className="text-[11px] uppercase tracking-[1.5px] text-gold mb-1">Today</div>

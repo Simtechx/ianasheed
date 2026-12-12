@@ -1,6 +1,7 @@
 import { Play, Pause, SkipBack, SkipForward, Volume2, X, Heart } from "lucide-react";
 import { Track, formatDuration } from "@/data/mockData";
 import { mediaUrl } from "@/lib/media";
+import CoverImage from "@/components/CoverImage";
 import { useLibrary } from "@/contexts/LibraryContext";
 import { useEffect, useRef, useState } from "react";
 import PlayerWave from "./PlayerWave";
@@ -28,7 +29,6 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, onClose }: AudioPlayerPro
   const { isFavourite, toggleFavourite } = useLibrary();
 
   const audioSrc = track ? mediaUrl(track.audioKey) : undefined;
-  const coverSrc = track ? mediaUrl(track.coverKey) : undefined;
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -99,13 +99,15 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, onClose }: AudioPlayerPro
           className="relative w-10 h-10 md:w-11 md:h-11 rounded-lg flex-shrink-0 overflow-hidden"
           style={{ background: artGradients[gradientIndex] }}
         >
-          {coverSrc ? (
-            <img src={coverSrc} alt="" className="w-full h-full object-cover" />
-          ) : (
-            <span className="absolute inset-0 flex items-center justify-center text-lg font-serif opacity-40 text-cream">
-              {track.title.charAt(0)}
-            </span>
-          )}
+          <CoverImage
+            coverKey={track.coverKey}
+            className="w-full h-full object-cover"
+            fallback={
+              <span className="absolute inset-0 flex items-center justify-center text-lg font-serif opacity-40 text-cream">
+                {track.title.charAt(0)}
+              </span>
+            }
+          />
           {/* Mobile: play/pause on album art bottom-right */}
           <button
             type="button"

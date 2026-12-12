@@ -3,6 +3,19 @@ import { S3Client, GetObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { loadEnv } from "vite";
 
+function contentTypeForKey(key: string): string | undefined {
+  const lower = key.toLowerCase();
+  if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
+  if (lower.endsWith(".png")) return "image/png";
+  if (lower.endsWith(".webp")) return "image/webp";
+  if (lower.endsWith(".gif")) return "image/gif";
+  if (lower.endsWith(".mp3")) return "audio/mpeg";
+  if (lower.endsWith(".m4a")) return "audio/mp4";
+  if (lower.endsWith(".wav")) return "audio/wav";
+  if (lower.endsWith(".ogg")) return "audio/ogg";
+  return undefined;
+}
+
 function attachPresignMiddleware(server: ViteDevServer | PreviewServer, mode: string) {
   const env = loadEnv(mode, process.cwd(), "");
   const client = new S3Client({
@@ -37,15 +50,22 @@ function attachPresignMiddleware(server: ViteDevServer | PreviewServer, mode: st
         return;
       }
 
+      const responseContentType = contentTypeForKey(key);
       const signed = await getSignedUrl(
         client,
-        new GetObjectCommand({ Bucket: bucket, Key: key }),
+        new GetObjectCommand({
+          Bucket: bucket,
+          Key: key,
+          ...(responseContentType ? { ResponseContentType: responseContentType } : {}),
+        }),
         { expiresIn: 60 * 60 },
       );
 
       res.statusCode = 302;
       res.setHeader("Location", signed);
       res.setHeader("Cache-Control", "private, max-age=300");
+      // Help browsers treat the redirect hop as image/audio-friendly
+      if (responseContentType) res.setHeader("Content-Type", responseContentType);
       res.end();
     } catch (err) {
       res.statusCode = 500;
