@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
-const baseUrl = "https://ianasheed.isites.co.za";
+const site = JSON.parse(readFileSync(new URL("../site.config.json", import.meta.url), "utf8"));
+const baseUrl = site.siteUrl.replace(/\/$/, "");
 const appSource = readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8");
 // Search results and personal listening pages are not discovery destinations.
 const excludedPaths = new Set(["/search", "/favourites", "/recent", "/not-found"]);
@@ -14,7 +15,7 @@ if (!paths.includes("/")) throw new Error("The sitemap must include the public h
 const xml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...paths.map((path) => `  <url><loc>${new URL(path, baseUrl).href}</loc></url>`),
+  ...paths.map((path) => `  <url><loc>${new URL(path, `${baseUrl}/`).href}</loc></url>`),
   "</urlset>",
   "",
 ].join("\n");

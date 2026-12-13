@@ -2,7 +2,7 @@ import { Search, PanelLeftClose, PanelLeft, Sun, Moon } from "lucide-react";
 import { useTheme } from "next-themes";
 import { FormEvent, useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import logo from "@/assets/logo.png";
+import BrandLogo from "@/components/BrandLogo";
 import { useSidebar } from "@/contexts/SidebarContext";
 
 const TopBar = () => {
@@ -39,7 +39,7 @@ const TopBar = () => {
           {isOpen ? <PanelLeftClose className="w-5 h-5" /> : <PanelLeft className="w-5 h-5" />}
         </button>
         <Link to="/" className="flex items-center gap-2 min-w-0" title="Home">
-          <img src={logo} alt="iAnasheed" className="w-8 h-8 sm:w-9 sm:h-9 rounded-full shrink-0" />
+          <BrandLogo className="w-8 h-8 sm:w-9 sm:h-9 rounded-full shrink-0 object-cover" />
           <div className="hidden md:block min-w-0">
             <div className="text-cream text-sm font-medium leading-tight">iAnasheed</div>
             <div className="text-[9px] uppercase tracking-[1.5px] text-muted-foreground">Audio Library</div>
@@ -86,11 +86,11 @@ const TopBar = () => {
         </button>
         <Link
           to="/favourites"
-          className="w-8 h-8 rounded-full bg-surface-deep flex items-center justify-center shrink-0"
+          className="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden shrink-0 ring-1 ring-white/10"
           title="Favourites"
           aria-label="Favourites"
         >
-          <span className="text-cream text-xs font-medium">U</span>
+          <BrandLogo className="w-full h-full object-cover" title="Favourites" />
         </Link>
       </div>
     </header>

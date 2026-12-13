@@ -1,3 +1,6 @@
+import { Link } from "react-router-dom";
+import BrandLogo from "@/components/BrandLogo";
+
 interface SiteFooterProps {
   visible: boolean;
 }
@@ -12,9 +15,10 @@ const SiteFooter = ({ visible }: SiteFooterProps) => {
       <p className="text-[11px] tracking-wide text-muted-foreground">
         iSites by <span className="text-cream/80">Simtech X</span>
       </p>
-      <span className="text-[10px] uppercase tracking-[1.5px] text-muted-foreground/70">
-        iAnasheed
-      </span>
+      <Link to="/" className="flex items-center gap-2 text-muted-foreground/80 hover:text-cream transition-colors" title="Home">
+        <BrandLogo className="w-6 h-6 rounded-full object-cover opacity-90" />
+        <span className="text-[10px] uppercase tracking-[1.5px]">iAnasheed</span>
+      </Link>
     </footer>
   );
 };
