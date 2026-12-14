@@ -3,7 +3,12 @@
   "name": "iAnasheed — Audio Library",
   "shortName": "iAnasheed",
   "description": "A curated world of Anasheed — peaceful, uplifting, and spiritually grounding.",
+  "keywords": "anasheed, nasheed, islamic audio, vocal nasheeds, spiritual music, iAnasheed, audio library",
+  "locale": "en",
+  "author": "Simtech X",
   "themeColor": "#1a1025",
   "logo": "/logo.png",
-  "ogImage": "/og-share.jpg"
+  "ogImage": "/og-share.jpg",
+  "megaS3Host": "https://s3.eu-amsterdam-2.megas4.com",
+  "robotsDisallow": ["/search", "/favourites", "/recent"]
 }

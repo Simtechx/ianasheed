@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import AudioPlayer from "@/components/AudioPlayer";
 import MobileTabBar from "@/components/MobileTabBar";
 import SiteFooter from "@/components/SiteFooter";
+import PageSeo from "@/components/PageSeo";
 import { usePlayer } from "@/contexts/PlayerContext";
 
 const AppShell = () => {
@@ -11,6 +12,7 @@ const AppShell = () => {
 
   return (
     <div className="min-h-screen bg-background grain-overlay overflow-x-hidden">
+      <PageSeo />
       <TopBar />
       <Sidebar />
       <main

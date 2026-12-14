@@ -2,6 +2,7 @@ import type { Plugin, PreviewServer, ViteDevServer } from "vite";
 import { S3Client, GetObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { loadEnv } from "vite";
+import { isValidMediaKey } from "./src/lib/media";
 
 function contentTypeForKey(key: string): string | undefined {
   const lower = key.toLowerCase();
@@ -38,15 +39,15 @@ function attachPresignMiddleware(server: ViteDevServer | PreviewServer, mode: st
     try {
       const url = new URL(req.url, "http://localhost");
       const key = url.searchParams.get("key");
-      if (!key) {
+      if (!key || !isValidMediaKey(key)) {
         res.statusCode = 400;
-        res.end("Missing key");
+        res.end("Invalid media key");
         return;
       }
 
       if (!env.MEGA_S4_ACCESS_KEY_ID || !env.MEGA_S4_SECRET_KEY) {
-        res.statusCode = 500;
-        res.end("MEGA S4 credentials missing in .env");
+        res.statusCode = 503;
+        res.end("Media service unavailable");
         return;
       }
 
@@ -67,9 +68,9 @@ function attachPresignMiddleware(server: ViteDevServer | PreviewServer, mode: st
       // Help browsers treat the redirect hop as image/audio-friendly
       if (responseContentType) res.setHeader("Content-Type", responseContentType);
       res.end();
-    } catch (err) {
-      res.statusCode = 500;
-      res.end(err instanceof Error ? err.message : "Presign failed");
+    } catch {
+      res.statusCode = 502;
+      res.end("Media request failed");
     }
   });
 }
