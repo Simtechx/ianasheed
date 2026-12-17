@@ -101,11 +101,12 @@ export const CollectionsPage = () => {
   return (
     <PageShell eyebrow="Curated & Personal" title="Collections">
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-        {collections.map((col) => (
+        {collections.map((col, index) => (
           <CollectionCard
             key={col.id}
             collection={col}
             className="h-[140px]"
+            priority={index < 5}
             onClick={() => navigate(`/search?q=${encodeURIComponent(col.mood[0] || col.name)}`)}
           />
         ))}

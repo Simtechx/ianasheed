@@ -32,6 +32,8 @@ export interface Collection {
   mood: string[];
   trackCount: number;
   gradient: string;
+  /** Local cover under /collections — keeps tiles sharp without MEGA round-trips. */
+  image?: string;
 }
 
 export const moods = [
@@ -129,11 +131,66 @@ export const artists: Artist[] = (catalog.artists as {
 }));
 
 export const collections: Collection[] = [
-  { id: "c1", type: "curated", name: "Nasheed Classics", description: "The timeless Anasheed every collection should have.", mood: ["peaceful", "reflective"], trackCount: 24, gradient: "linear-gradient(135deg, #2D1F45, #4B3366)" },
-  { id: "c2", type: "curated", name: "Ramadan Nights", description: "Night prayers and reflections for the holy month.", mood: ["night", "meditative"], trackCount: 18, gradient: "linear-gradient(135deg, #1A1025, #3D2A5C)" },
-  { id: "c3", type: "curated", name: "Peaceful Morning", description: "Start your day with spiritual calm.", mood: ["peaceful", "uplifting"], trackCount: 15, gradient: "linear-gradient(135deg, #3D2A5C, #5A4578)" },
-  { id: "c4", type: "curated", name: "Voices of Devotion", description: "The most beautiful voices in nasheed.", mood: ["ishq", "spiritual"], trackCount: 20, gradient: "linear-gradient(135deg, #4B3366, #2D1F45)" },
-  { id: "c5", type: "curated", name: "Children of Light", description: "Safe, joyful nasheeds for young hearts.", mood: ["joyful", "peaceful"], trackCount: tracks.filter((t) => t.category === "kids").length, gradient: "linear-gradient(135deg, #5A4578, #3D2A5C)" },
+  {
+    id: "c1",
+    type: "curated",
+    name: "Nasheed Classics",
+    description: "The timeless Anasheed every collection should have.",
+    mood: ["peaceful", "reflective"],
+    trackCount: 24,
+    gradient: "linear-gradient(135deg, #2D1F45, #4B3366)",
+    image: "/collections/nasheed-classics.webp",
+  },
+  {
+    id: "c2",
+    type: "curated",
+    name: "Ramadan Nights",
+    description: "Night prayers and reflections for the holy month.",
+    mood: ["night", "meditative"],
+    trackCount: 18,
+    gradient: "linear-gradient(135deg, #1A1025, #3D2A5C)",
+    image: "/collections/ramadan-nights.webp",
+  },
+  {
+    id: "c3",
+    type: "curated",
+    name: "Peaceful Morning",
+    description: "Start your day with spiritual calm.",
+    mood: ["peaceful", "uplifting"],
+    trackCount: 15,
+    gradient: "linear-gradient(135deg, #3D2A5C, #5A4578)",
+    image: "/collections/peaceful-morning.webp",
+  },
+  {
+    id: "c4",
+    type: "curated",
+    name: "Voices of Devotion",
+    description: "The most beautiful voices in nasheed.",
+    mood: ["ishq", "spiritual"],
+    trackCount: 20,
+    gradient: "linear-gradient(135deg, #4B3366, #2D1F45)",
+    image: "/collections/voices-of-devotion.webp",
+  },
+  {
+    id: "c5",
+    type: "curated",
+    name: "Children of Light",
+    description: "Safe, joyful nasheeds for young hearts.",
+    mood: ["joyful", "peaceful"],
+    trackCount: tracks.filter((t) => t.category === "kids").length,
+    gradient: "linear-gradient(135deg, #5A4578, #3D2A5C)",
+    image: "/collections/children-of-light.webp",
+  },
+  {
+    id: "c6",
+    type: "curated",
+    name: "Heartfelt Dua",
+    description: "Quiet prayers and soft reminders for the heart.",
+    mood: ["dua", "reflective"],
+    trackCount: 16,
+    gradient: "linear-gradient(135deg, #3D2A5C, #1A1025)",
+    image: "/collections/heartfelt-dua.webp",
+  },
 ];
 
 const arabicNames: Record<string, string> = {

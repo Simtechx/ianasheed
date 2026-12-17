@@ -428,6 +428,17 @@
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+/* Photo cover via CSS var — always visible (no opacity/onLoad race) */
+.media-tile.has-cover {
+  background-color: #2d1f45;
+  background-image:
+    linear-gradient(180deg, rgba(12, 8, 20, 0.18) 0%, rgba(12, 8, 20, 0.28) 42%, rgba(12, 8, 20, 0.82) 100%),
+    var(--cover-url);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
 .media-tile-title {
   color: #f3eee6;
   font-weight: 500;
@@ -462,6 +473,29 @@ html:not(.dark) .media-tile::after {
   inset: 0;
   pointer-events: none;
   background: radial-gradient(ellipse at 90% 10%, rgba(155, 125, 255, 0.16), transparent 55%);
+}
+
+/* Photo-backed tiles: keep photo + cream type in light mode */
+html:not(.dark) .media-tile.has-cover {
+  background-color: #2d1f45 !important;
+  background-image:
+    linear-gradient(180deg, rgba(12, 8, 20, 0.18) 0%, rgba(12, 8, 20, 0.28) 42%, rgba(12, 8, 20, 0.82) 100%),
+    var(--cover-url) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+html:not(.dark) .media-tile.has-cover::after {
+  display: none;
+}
+
+html:not(.dark) .media-tile.has-cover .media-tile-title {
+  color: #f3eee6;
+}
+
+html:not(.dark) .media-tile.has-cover .media-tile-meta {
+  color: rgba(243, 238, 230, 0.78);
 }
 
 .dark .media-tile {

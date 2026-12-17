@@ -124,11 +124,12 @@ const ContentSections = ({ activeMood, currentTrack, isPlaying, onPlayTrack }: C
         <SectionHeader eyebrow="Curated" title="Featured Collections" />
         <Carousel opts={{ align: "start", dragFree: true }} className="relative w-full">
           <CarouselContent className="-ml-4">
-            {collections.map((col) => (
+            {collections.map((col, index) => (
               <CarouselItem key={col.id} className="pl-4 basis-auto">
                 <CollectionCard
                   collection={col}
                   className="w-[200px] h-[130px]"
+                  priority={index < 3}
                   onClick={() =>
                     navigate(`/search?q=${encodeURIComponent(col.mood[0] || col.name)}`)
                   }
