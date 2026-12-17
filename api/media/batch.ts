@@ -1,7 +1,20 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { hasCredentials, isValidMediaKey, proxyMediaUrl } from "../_lib/mega";
 
 export const config = { maxDuration: 15 };
+
+/**
+ * Self-contained — no relative imports (Vercel + "type":"module" breaks ./_lib).
+ */
+function isValidMediaKey(key: string): boolean {
+  if (!key || key.length > 2048) return false;
+  if (key.startsWith("/") || key.includes("..") || key.includes("\\") || key.includes("\0")) return false;
+  if (/^https?:\/\//i.test(key)) return false;
+  return true;
+}
+
+function proxyMediaUrl(key: string) {
+  return `/api/media?key=${encodeURIComponent(key)}`;
+}
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") {
@@ -9,7 +22,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).send("Method not allowed");
   }
 
-  if (!hasCredentials()) {
+  if (!process.env.MEGA_S4_ACCESS_KEY_ID || !process.env.MEGA_S4_SECRET_KEY) {
     return res.status(500).json({ error: "MEGA S4 credentials missing in Vercel env" });
   }
 

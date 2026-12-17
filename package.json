@@ -3,6 +3,9 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": "20.x"
+  },
   "scripts": {
     "site-meta": "node scripts/generate-index-html.mjs && node scripts/generate-robots.mjs && node scripts/build-security-headers.mjs",
     "predev": "npm run site-meta && node scripts/generate-sitemap.mjs",
