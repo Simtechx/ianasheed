@@ -26,4 +26,21 @@ export default defineConfig(({ mode }) => ({
     },
     dedupe: ["react", "react-dom", "react/jsx-runtime", "react/jsx-dev-runtime"],
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes("catalog.json")) return "catalog";
+          if (id.includes("node_modules")) {
+            if (id.includes("react-router") || id.includes("react-dom") || id.includes("/react/")) {
+              return "react-vendor";
+            }
+            if (id.includes("embla-carousel")) return "carousel";
+            if (id.includes("lucide-react")) return "icons";
+            if (id.includes("next-themes")) return "theme";
+          }
+        },
+      },
+    },
+  },
 }));

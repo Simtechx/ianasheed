@@ -1,7 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { moods } from "@/data/mockData";
 import { useNavigate } from "react-router-dom";
-import { useSidebar } from "@/contexts/SidebarContext";
 
 interface HeroSectionProps {
   activeMood: string | null;
@@ -40,33 +39,56 @@ const HERO_SUBCOPY = [
 
 const HeroSection = ({ activeMood, onMoodChange, onStartListening }: HeroSectionProps) => {
   const navigate = useNavigate();
-  const { isOpen } = useSidebar();
   const [slogan] = useState(
     () => HERO_SLOGANS[Math.floor(Math.random() * HERO_SLOGANS.length)],
   );
   const [subcopy] = useState(
     () => HERO_SUBCOPY[Math.floor(Math.random() * HERO_SUBCOPY.length)],
   );
+  const [videoReady, setVideoReady] = useState(false);
+  const [allowVideo, setAllowVideo] = useState(true);
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setAllowVideo(!reduce.matches);
+    sync();
+    reduce.addEventListener("change", sync);
+    return () => reduce.removeEventListener("change", sync);
+  }, []);
 
   return (
     <section className="relative w-full overflow-hidden min-h-[420px] md:min-h-[460px]">
-      {/* Full-bleed background (runs under sidebar) */}
       <div className="absolute inset-0">
         <div className="absolute inset-0" style={{ background: "var(--hero-base)" }} />
 
-        <video
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-          poster={INTRO_POSTER}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
+        <img
+          src={INTRO_POSTER}
+          alt=""
           aria-hidden
-        >
-          <source src={INTRO_WEBM} type="video/webm" />
-          <source src={INTRO_MP4} type="video/mp4" />
-        </video>
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          fetchPriority="high"
+          decoding="async"
+        />
+
+        {allowVideo ? (
+          <video
+            className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out ${
+              videoReady ? "opacity-100" : "opacity-0"
+            }`}
+            poster={INTRO_POSTER}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden
+            onLoadedData={() => setVideoReady(true)}
+            onCanPlay={() => setVideoReady(true)}
+          >
+            <source src={INTRO_WEBM} type="video/webm" />
+            <source src={INTRO_MP4} type="video/mp4" />
+          </video>
+        ) : null}
 
         {/* Overall tint */}
         <div
@@ -123,12 +145,8 @@ const HeroSection = ({ activeMood, onMoodChange, onStartListening }: HeroSection
         </div>
       </div>
 
-      {/* Hero content inset so sidebar never clips copy (md+ only) */}
-      <div
-        className={`relative z-10 pt-14 pb-8 md:pt-16 md:pb-12 pr-4 md:pr-10 pl-4 transition-[padding] duration-300 ${
-          isOpen ? "md:pl-[240px]" : "md:pl-10"
-        }`}
-      >
+      {/* Content sits in the padded main column; bg above bleeds under sidebar */}
+      <div className="relative z-10 pt-14 pb-8 md:pt-16 md:pb-12 px-4 md:px-10 md:pl-10">
         <div className="max-w-[560px]">
           <div className="hero-eyebrow text-[11px] uppercase tracking-[2px] text-gold font-semibold mb-4">
             Your spiritual sanctuary

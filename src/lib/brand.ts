@@ -6,5 +6,7 @@ export const BRAND_NAME = site.shortName;
 export const BRAND_TITLE = site.name;
 export const BRAND_DESCRIPTION = site.description;
 export const BRAND_THEME_COLOR = site.themeColor;
-export const BRAND_LOGO_SRC = site.logo;
+/** Compact in-app mark (full `site.logo` stays for OG/schema). */
+export const BRAND_LOGO_SRC = "/apple-touch-icon.png";
+export const BRAND_LOGO_FULL_SRC = site.logo;
 export const BRAND_OG_IMAGE = new URL(site.ogImage, `${SITE_URL}/`).href;

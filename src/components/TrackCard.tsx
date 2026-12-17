@@ -5,10 +5,13 @@ import { useLibrary } from "@/contexts/LibraryContext";
 
 interface TrackCardProps {
   track: Track;
+  /** True only while this track is the active, currently playing item. */
   isPlaying?: boolean;
   onPlay: (track: Track) => void;
   /** grid = fill cell; rail = fixed carousel width */
   variant?: "grid" | "rail";
+  /** Eager-load cover (first viewport cards). */
+  priority?: boolean;
 }
 
 const artGradients = [
@@ -19,7 +22,7 @@ const artGradients = [
   "linear-gradient(135deg, #5A4578, #2D1F45)",
 ];
 
-const TrackCard = ({ track, isPlaying, onPlay, variant = "rail" }: TrackCardProps) => {
+const TrackCard = ({ track, isPlaying, onPlay, variant = "rail", priority = false }: TrackCardProps) => {
   const { isFavourite, toggleFavourite } = useLibrary();
   const liked = isFavourite(track.id);
   const gradientIndex =
@@ -50,6 +53,7 @@ const TrackCard = ({ track, isPlaying, onPlay, variant = "rail" }: TrackCardProp
           coverKey={track.coverKey}
           className="absolute inset-0 w-full h-full object-cover"
           fallback={glyphFallback}
+          priority={priority}
         />
 
         {isPlaying ? (

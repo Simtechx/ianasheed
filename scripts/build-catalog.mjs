@@ -228,6 +228,36 @@ function findCover(title, artist, album, language, category) {
   return { coverKey: null, coverMatch: "none" };
 }
 
+const MOOD_RULES = [
+  { mood: "Dua", re: /\b(dua|du'?a+|prayer|munajat|istighfar|tawbah|tawba)\b/i },
+  { mood: "Night", re: /\b(night|layl|ramadan|qiyam|tahajjud|moon|sahur)\b/i },
+  { mood: "Ishq", re: /\b(ishq|hubb|love|habib|ya rasul|ya nabi|madinah|madina)\b/i },
+  { mood: "Meditative", re: /\b(dhikr|zikr|meditat|tasbih|subhan|allah hu)\b/i },
+  { mood: "Joyful", re: /\b(joy|happy|smile|eid|celebrate|children|kids|laugh)\b/i },
+  { mood: "Uplifting", re: /\b(hope|strength|rise|victory|uplift|inspire|courage)\b/i },
+  { mood: "Reflective", re: /\b(reflect|remember|think|repent|qalb|heart)\b/i },
+  { mood: "Peaceful", re: /\b(peace|sakina|calm|serene|tranquil|salam|sakinah)\b/i },
+];
+const MOOD_FALLBACKS = [
+  "Peaceful",
+  "Uplifting",
+  "Reflective",
+  "Joyful",
+  "Meditative",
+  "Dua",
+  "Night",
+  "Ishq",
+];
+
+function inferMoods(title, album, category, id) {
+  const hay = `${title} ${album || ""} ${category}`;
+  const found = MOOD_RULES.filter((rule) => rule.re.test(hay)).map((rule) => rule.mood);
+  if (category === "kids" && !found.includes("Joyful")) found.unshift("Joyful");
+  if (found.length) return [...new Set(found)].slice(0, 3);
+  const idx = Number.parseInt(String(id).replace(/\D/g, "").slice(0, 8) || "0", 16) % MOOD_FALLBACKS.length;
+  return [MOOD_FALLBACKS[idx]];
+}
+
 const tracks = audioKeys.map((audioKey) => {
   const parts = audioKey.split("/");
   const rootFolder = parts[0] || "";
@@ -236,10 +266,11 @@ const tracks = audioKeys.map((audioKey) => {
   const category = categoryFromKey(audioKey, rootFolder);
   const id = createHash("sha1").update(audioKey).digest("hex").slice(0, 12);
   const { coverKey, coverMatch } = findCover(title, artist, album, language, category);
+  const safeTitle = title || "Untitled";
 
   return {
     id,
-    title: title || "Untitled",
+    title: safeTitle,
     artist: artist || "Unknown",
     album: album || null,
     language,
@@ -247,7 +278,7 @@ const tracks = audioKeys.map((audioKey) => {
     audioKey,
     coverKey,
     coverMatch,
-    mood: [],
+    mood: inferMoods(safeTitle, album, category, id),
   };
 });
 
@@ -287,8 +318,14 @@ const catalog = {
   ],
 };
 
+// Runtime catalog omits coverMatch (build-time only); keeps the JSON lean for the client bundle.
+const runtimeCatalog = {
+  ...catalog,
+  tracks: tracks.map(({ coverMatch: _coverMatch, ...track }) => track),
+};
+
 fs.mkdirSync(path.dirname(outPath), { recursive: true });
-fs.writeFileSync(outPath, JSON.stringify(catalog));
+fs.writeFileSync(outPath, JSON.stringify(runtimeCatalog));
 
 const needsOwnThumb = tracks.filter((t) => t.coverMatch !== "dedicated");
 const byArtist = new Map();

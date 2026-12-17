@@ -54,16 +54,8 @@ const TopBar = () => {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search…"
-            className="bg-transparent text-sm text-cream placeholder:text-muted-foreground outline-none w-full min-w-0 md:hidden"
-            aria-label="Search"
-          />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
             placeholder="Search Anasheed, artists, collections…"
-            className="bg-transparent text-sm text-cream placeholder:text-muted-foreground outline-none w-full min-w-0 hidden md:block"
+            className="bg-transparent text-sm text-cream placeholder:text-muted-foreground outline-none w-full min-w-0"
             aria-label="Search"
           />
         </div>
@@ -78,7 +70,9 @@ const TopBar = () => {
           title={isDark ? "Switch to light mode" : "Switch to dark mode"}
           aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
         >
-          {!mounted || isDark ? (
+          {!mounted ? (
+            <span className="w-[16px] h-[16px] sm:w-[18px] sm:h-[18px]" aria-hidden />
+          ) : isDark ? (
             <Sun className="w-[16px] h-[16px] sm:w-[18px] sm:h-[18px]" />
           ) : (
             <Moon className="w-[16px] h-[16px] sm:w-[18px] sm:h-[18px]" />

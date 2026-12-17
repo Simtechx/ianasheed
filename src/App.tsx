@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy } from "react";
 import { ThemeProvider } from "next-themes";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -6,8 +6,8 @@ import { LibraryProvider } from "@/contexts/LibraryContext";
 import { SidebarProvider } from "@/contexts/SidebarContext";
 import { PlayerProvider } from "@/contexts/PlayerContext";
 import AppShell from "@/components/AppShell";
+import HomePage from "./pages/HomePage";
 
-const HomePage = lazy(() => import("./pages/HomePage"));
 const SearchPage = lazy(() => import("./pages/SearchPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -22,34 +22,43 @@ const FavouritesPage = lazy(() => import("./pages/BrowsePages").then((m) => ({ d
 const RecentPage = lazy(() => import("./pages/BrowsePages").then((m) => ({ default: m.RecentPage })));
 const KidsPage = lazy(() => import("./pages/BrowsePages").then((m) => ({ default: m.KidsPage })));
 
-const RouteFallback = () => (
-  <div className="px-4 py-16 text-center text-sm text-muted-foreground">Loading…</div>
-);
+/** Prefetch browse chunk after first paint so nav feels instant. */
+if (typeof window !== "undefined") {
+  const prefetch = () => {
+    void import("./pages/BrowsePages");
+    void import("./pages/SearchPage");
+  };
+  const ric = (window as Window & { requestIdleCallback?: (cb: () => void) => number })
+    .requestIdleCallback;
+  if (typeof ric === "function") {
+    ric(prefetch);
+  } else {
+    window.setTimeout(prefetch, 1200);
+  }
+}
 
 const App = () => (
   <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} storageKey="ianasheed-theme">
     <LibraryProvider>
       <PlayerProvider>
         <SidebarProvider>
-          <TooltipProvider>
+          <TooltipProvider delayDuration={200}>
             <BrowserRouter>
-              <Suspense fallback={<RouteFallback />}>
-                <Routes>
-                  <Route element={<AppShell />}>
-                    <Route path="/" element={<HomePage />} />
-                    <Route path="/search" element={<SearchPage />} />
-                    <Route path="/popular" element={<PopularPage />} />
-                    <Route path="/new" element={<NewPage />} />
-                    <Route path="/artists" element={<ArtistsPage />} />
-                    <Route path="/collections" element={<CollectionsPage />} />
-                    <Route path="/languages" element={<LanguagesPage />} />
-                    <Route path="/favourites" element={<FavouritesPage />} />
-                    <Route path="/recent" element={<RecentPage />} />
-                    <Route path="/kids" element={<KidsPage />} />
-                    <Route path="*" element={<NotFound />} />
-                  </Route>
-                </Routes>
-              </Suspense>
+              <Routes>
+                <Route element={<AppShell />}>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/search" element={<SearchPage />} />
+                  <Route path="/popular" element={<PopularPage />} />
+                  <Route path="/new" element={<NewPage />} />
+                  <Route path="/artists" element={<ArtistsPage />} />
+                  <Route path="/collections" element={<CollectionsPage />} />
+                  <Route path="/languages" element={<LanguagesPage />} />
+                  <Route path="/favourites" element={<FavouritesPage />} />
+                  <Route path="/recent" element={<RecentPage />} />
+                  <Route path="/kids" element={<KidsPage />} />
+                  <Route path="*" element={<NotFound />} />
+                </Route>
+              </Routes>
             </BrowserRouter>
           </TooltipProvider>
         </SidebarProvider>

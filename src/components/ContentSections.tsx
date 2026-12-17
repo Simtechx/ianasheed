@@ -1,14 +1,17 @@
+import { useEffect, useMemo } from "react";
 import { Track, tracks, artists, collections, languages, onePerAlbum } from "@/data/mockData";
 import TrackRowSlider from "./TrackRowSlider";
 import CollectionCard from "./CollectionCard";
 import CoverImage from "@/components/CoverImage";
+import { prefetchMediaKeys, warmImageUrl, getCachedMediaUrl } from "@/lib/media";
 import { useNavigate } from "react-router-dom";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
 interface ContentSectionsProps {
   activeMood: string | null;
   currentTrack: Track | null;
-  onPlayTrack: (track: Track) => void;
+  isPlaying: boolean;
+  onPlayTrack: (track: Track, queue?: Track[]) => void;
 }
 
 const SectionHeader = ({ eyebrow, title, gold }: { eyebrow: string; title: string; gold?: boolean }) => (
@@ -20,25 +23,53 @@ const SectionHeader = ({ eyebrow, title, gold }: { eyebrow: string; title: strin
   </div>
 );
 
-const ContentSections = ({ activeMood, currentTrack, onPlayTrack }: ContentSectionsProps) => {
+const ContentSections = ({ activeMood, currentTrack, isPlaying, onPlayTrack }: ContentSectionsProps) => {
   const navigate = useNavigate();
 
-  const moodFiltered = activeMood
-    ? tracks.filter((t) => t.mood.some((m) => m.toLowerCase() === activeMood.toLowerCase()))
-    : [];
+  const { moodFiltered, recommended, popular, latest, kidsRow, dailyPick } = useMemo(() => {
+    const moodHits = activeMood
+      ? tracks.filter((t) => t.mood.some((m) => m.toLowerCase() === activeMood.toLowerCase()))
+      : [];
+    const filtered = activeMood && moodHits.length > 0 ? moodHits : tracks;
+    const generalAlbums = onePerAlbum(filtered.filter((t) => t.category === "general"));
+    const newAlbums = onePerAlbum(tracks.filter((t) => t.category === "new"));
+    const kidsAlbums = onePerAlbum(tracks.filter((t) => t.category === "kids"));
+    return {
+      moodFiltered: moodHits,
+      recommended: generalAlbums.slice(0, 24),
+      popular: generalAlbums.slice(24, 48),
+      latest: (newAlbums.length ? newAlbums : [...generalAlbums].reverse()).slice(0, 24),
+      kidsRow: kidsAlbums.slice(0, 24),
+      dailyPick: generalAlbums.find((t) => t.coverKey) || generalAlbums[0] || tracks[0],
+    };
+  }, [activeMood]);
 
-  const filteredTracks = activeMood && moodFiltered.length > 0 ? moodFiltered : tracks;
+  const rowProps = {
+    currentTrackId: currentTrack?.id,
+    isPlaying,
+    onPlayTrack,
+  };
 
-  const generalAlbums = onePerAlbum(filteredTracks.filter((t) => t.category === "general"));
-  const newAlbums = onePerAlbum(tracks.filter((t) => t.category === "new"));
-  const kidsAlbums = onePerAlbum(tracks.filter((t) => t.category === "kids"));
+  // Batch-resolve unique covers for the first viewport + warm browser cache.
+  useEffect(() => {
+    const keys = [
+      ...recommended.slice(0, 12),
+      ...popular.slice(0, 8),
+      ...latest.slice(0, 8),
+      dailyPick,
+    ].map((t) => t?.coverKey);
 
-  // Longer lists so the row can actually slide
-  const recommended = generalAlbums.slice(0, 24);
-  const popular = generalAlbums.slice(24, 48);
-  const latest = (newAlbums.length ? newAlbums : [...generalAlbums].reverse()).slice(0, 24);
-  const kidsRow = kidsAlbums.slice(0, 24);
-  const dailyPick = generalAlbums.find((t) => t.coverKey) || generalAlbums[0] || tracks[0];
+    let cancelled = false;
+    void prefetchMediaKeys(keys).then(() => {
+      if (cancelled) return;
+      for (const key of keys) {
+        warmImageUrl(getCachedMediaUrl(key));
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [recommended, popular, latest, dailyPick]);
 
   return (
     <div className="space-y-5 md:space-y-6">
@@ -48,17 +79,17 @@ const ContentSections = ({ activeMood, currentTrack, onPlayTrack }: ContentSecti
           title={activeMood && moodFiltered.length > 0 ? `${activeMood} Anasheed` : "Recommended"}
           gold
         />
-        <TrackRowSlider tracks={recommended} currentTrack={currentTrack} onPlayTrack={onPlayTrack} />
+        <TrackRowSlider tracks={recommended} {...rowProps} priorityCount={8} />
       </section>
 
       <section className="site-section site-section-b">
         <SectionHeader eyebrow="Top Anasheed" title="Popular" />
-        <TrackRowSlider tracks={popular} currentTrack={currentTrack} onPlayTrack={onPlayTrack} />
+        <TrackRowSlider tracks={popular} {...rowProps} priorityCount={4} />
       </section>
 
       <section className="site-section site-section-c">
         <SectionHeader eyebrow="Latest Additions" title="New" />
-        <TrackRowSlider tracks={latest} currentTrack={currentTrack} onPlayTrack={onPlayTrack} />
+        <TrackRowSlider tracks={latest} {...rowProps} priorityCount={4} />
       </section>
 
       {dailyPick && (
@@ -67,7 +98,7 @@ const ContentSections = ({ activeMood, currentTrack, onPlayTrack }: ContentSecti
           <div
             className="glass-2 p-6 flex items-center gap-6 card-hover cursor-pointer"
             style={{ borderRadius: 20 }}
-            onClick={() => onPlayTrack(dailyPick)}
+            onClick={() => onPlayTrack(dailyPick, recommended)}
           >
             <div
               className="w-[120px] h-[120px] rounded-2xl flex items-center justify-center flex-shrink-0 overflow-hidden"
@@ -77,6 +108,7 @@ const ContentSections = ({ activeMood, currentTrack, onPlayTrack }: ContentSecti
                 coverKey={dailyPick.coverKey}
                 className="w-full h-full object-cover"
                 fallback={<span className="text-5xl font-serif opacity-30 text-cream">ح</span>}
+                priority
               />
             </div>
             <div>
@@ -175,7 +207,7 @@ const ContentSections = ({ activeMood, currentTrack, onPlayTrack }: ContentSecti
         <SectionHeader eyebrow="Safe & Joyful" title="Kids" />
         <div className="flex items-stretch gap-3">
           <div className="min-w-0 flex-1">
-            <TrackRowSlider tracks={kidsRow} currentTrack={currentTrack} onPlayTrack={onPlayTrack} />
+            <TrackRowSlider tracks={kidsRow} {...rowProps} />
           </div>
           <button
             type="button"

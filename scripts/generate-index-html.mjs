@@ -65,8 +65,41 @@ const html = `<!doctype html>
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="${site.megaS3Host || "https://s3.eu-amsterdam-2.megas4.com"}" crossorigin />
+    <link rel="dns-prefetch" href="${site.megaS3Host || "https://s3.eu-amsterdam-2.megas4.com"}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&display=swap"
+      />
+    </noscript>
+    <link rel="preload" as="image" href="/intro/beach-intro.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/apple-touch-icon.png" />
+
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("ianasheed-theme");
+          var dark = stored ? stored !== "light" : true;
+          document.documentElement.classList.toggle("dark", dark);
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
 
     <meta property="og:site_name" content="${site.shortName}" />
     <meta property="og:locale" content="${(site.locale || "en").replace("-", "_")}" />

@@ -1,12 +1,12 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { tracks, artists, collections, languages as langData, onePerAlbum } from "@/data/mockData";
 import TrackCard from "@/components/TrackCard";
 import CollectionCard from "@/components/CollectionCard";
 import { useLibrary } from "@/contexts/LibraryContext";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useSidebar } from "@/contexts/SidebarContext";
 import CoverImage from "@/components/CoverImage";
+import { getCachedMediaUrl, prefetchMediaKeys, warmImageUrl } from "@/lib/media";
 
 function formatPlayedAt(ts: number) {
   const diff = Date.now() - ts;
@@ -20,29 +20,37 @@ function formatPlayedAt(ts: number) {
   return new Date(ts).toLocaleDateString();
 }
 
-const PageShell = ({ eyebrow, title, children }: { eyebrow: string; title: string; children: ReactNode }) => {
-  const { isOpen } = useSidebar();
-  return (
-    <div
-      className={`px-4 sm:px-6 md:px-10 py-6 sm:py-8 max-w-[1600px] transition-all duration-300 ${
-        isOpen ? "md:ml-[200px]" : ""
-      }`}
-    >
-      <div className="mb-5 sm:mb-6">
-        <div className="text-[11px] uppercase tracking-[1.5px] text-gold font-medium mb-1">{eyebrow}</div>
-        <h1 className="text-cream text-xl sm:text-2xl md:text-3xl font-light">{title}</h1>
-      </div>
-      {children}
+const PageShell = ({ eyebrow, title, children }: { eyebrow: string; title: string; children: ReactNode }) => (
+  <div className="px-4 sm:px-6 md:px-10 py-6 sm:py-8 max-w-[1600px]">
+    <div className="mb-5 sm:mb-6">
+      <div className="text-[11px] uppercase tracking-[1.5px] text-gold font-medium mb-1">{eyebrow}</div>
+      <h1 className="text-cream text-xl sm:text-2xl md:text-3xl font-light">{title}</h1>
     </div>
-  );
-};
+    {children}
+  </div>
+);
 
 const TrackGrid = ({ items }: { items: ReturnType<typeof onePerAlbum> }) => {
-  const { currentTrack, playTrack } = usePlayer();
+  const { currentTrack, isPlaying, playTrack } = usePlayer();
+
+  useEffect(() => {
+    const keys = items.slice(0, 20).map((t) => t.coverKey);
+    void prefetchMediaKeys(keys).then(() => {
+      for (const key of keys) warmImageUrl(getCachedMediaUrl(key));
+    });
+  }, [items]);
+
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
-      {items.map((t) => (
-        <TrackCard key={t.id} track={t} isPlaying={currentTrack?.id === t.id} onPlay={playTrack} variant="grid" />
+      {items.map((t, index) => (
+        <TrackCard
+          key={t.id}
+          track={t}
+          isPlaying={isPlaying && currentTrack?.id === t.id}
+          onPlay={(track) => playTrack(track, items)}
+          variant="grid"
+          priority={index < 10}
+        />
       ))}
     </div>
   );
@@ -147,11 +155,11 @@ export const FavouritesPage = () => {
 };
 
 export const RecentPage = () => {
-  const { recentTracks, recent, clearRecent } = useLibrary();
+  const { recentPlays, clearRecent } = useLibrary();
   const { currentTrack, playTrack } = usePlayer();
   return (
     <PageShell eyebrow="Listening History" title="Recent">
-      {recentTracks.length === 0 ? (
+      {recentPlays.length === 0 ? (
         <div className="glass-1 p-8 rounded-2xl text-center">
           <div className="text-muted-foreground text-sm">
             Your recently played tracks will appear here.
@@ -161,7 +169,7 @@ export const RecentPage = () => {
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-3">
             <div className="text-[11px] text-muted-foreground">
-              {recentTracks.length} play{recentTracks.length === 1 ? "" : "s"} logged
+              {recentPlays.length} play{recentPlays.length === 1 ? "" : "s"} logged
             </div>
             <button
               type="button"
@@ -172,38 +180,33 @@ export const RecentPage = () => {
             </button>
           </div>
           <div className="space-y-2">
-            {recentTracks.map((track, index) => {
-              const playedAt = recent[index]?.playedAt;
-              return (
-                <button
-                  key={`${track.id}-${playedAt ?? index}`}
-                  type="button"
-                  onClick={() => playTrack(track)}
-                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors ${
-                    currentTrack?.id === track.id ? "bg-accent/15" : "hover:bg-accent/10"
-                  }`}
-                >
-                  <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 glass-2 flex items-center justify-center relative">
-                    <CoverImage
-                      coverKey={track.coverKey}
-                      className="w-full h-full object-cover"
-                      fallback={
-                        <span className="text-sm font-serif text-cream opacity-50">{track.title.charAt(0)}</span>
-                      }
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="text-[13px] text-cream truncate">{track.title}</div>
-                    <div className="text-[11px] text-muted-foreground truncate">{track.artist}</div>
-                  </div>
-                  {playedAt ? (
-                    <div className="text-[10px] text-muted-foreground flex-shrink-0">
-                      {formatPlayedAt(playedAt)}
-                    </div>
-                  ) : null}
-                </button>
-              );
-            })}
+            {recentPlays.map(({ track, playedAt }) => (
+              <button
+                key={`${track.id}-${playedAt}`}
+                type="button"
+                  onClick={() => playTrack(track, recentPlays.map((p) => p.track))}
+                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors ${
+                  currentTrack?.id === track.id ? "bg-accent/15" : "hover:bg-accent/10"
+                }`}
+              >
+                <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 glass-2 flex items-center justify-center relative">
+                  <CoverImage
+                    coverKey={track.coverKey}
+                    className="w-full h-full object-cover"
+                    fallback={
+                      <span className="text-sm font-serif text-cream opacity-50">{track.title.charAt(0)}</span>
+                    }
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[13px] text-cream truncate">{track.title}</div>
+                  <div className="text-[11px] text-muted-foreground truncate">{track.artist}</div>
+                </div>
+                <div className="text-[10px] text-muted-foreground flex-shrink-0">
+                  {formatPlayedAt(playedAt)}
+                </div>
+              </button>
+            ))}
           </div>
         </div>
       )}

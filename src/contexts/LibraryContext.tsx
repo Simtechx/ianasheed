@@ -18,11 +18,14 @@ export interface RecentEntry {
   playedAt: number;
 }
 
+export interface RecentPlay {
+  track: Track;
+  playedAt: number;
+}
+
 interface LibraryContextType {
-  favouriteIds: string[];
-  recent: RecentEntry[];
   favouriteTracks: Track[];
-  recentTracks: Track[];
+  recentPlays: RecentPlay[];
   isFavourite: (trackId: string) => boolean;
   toggleFavourite: (trackId: string) => void;
   logPlay: (trackId: string) => void;
@@ -83,32 +86,26 @@ export const LibraryProvider = ({ children }: { children: ReactNode }) => {
   const clearRecent = useCallback(() => setRecent([]), []);
 
   const favouriteTracks = useMemo(() => resolveTracks(favouriteIds), [favouriteIds]);
-  const recentTracks = useMemo(
-    () => resolveTracks(recent.map((e) => e.trackId)),
-    [recent],
-  );
+  const recentPlays = useMemo(() => {
+    const byId = new Map(tracks.map((t) => [t.id, t]));
+    return recent
+      .map((entry) => {
+        const track = byId.get(entry.trackId);
+        return track ? { track, playedAt: entry.playedAt } : null;
+      })
+      .filter((entry): entry is RecentPlay => Boolean(entry));
+  }, [recent]);
 
   const value = useMemo(
     () => ({
-      favouriteIds,
-      recent,
       favouriteTracks,
-      recentTracks,
+      recentPlays,
       isFavourite,
       toggleFavourite,
       logPlay,
       clearRecent,
     }),
-    [
-      favouriteIds,
-      recent,
-      favouriteTracks,
-      recentTracks,
-      isFavourite,
-      toggleFavourite,
-      logPlay,
-      clearRecent,
-    ],
+    [favouriteTracks, recentPlays, isFavourite, toggleFavourite, logPlay, clearRecent],
   );
 
   return <LibraryContext.Provider value={value}>{children}</LibraryContext.Provider>;

@@ -23,8 +23,6 @@ const Sidebar = () => {
   const { pathname } = useLocation();
   const { isOpen, toggle } = useSidebar();
 
-  if (!isOpen) return null;
-
   const renderItem = ({ icon: Icon, label, path }: (typeof navItems)[0]) => {
     const isActive = pathname === path;
     return (
@@ -52,7 +50,10 @@ const Sidebar = () => {
 
   return (
     <aside
-      className="fixed left-0 top-14 bottom-0 w-[200px] z-40 hidden md:flex flex-col py-4 px-3 chrome-sidebar border-r"
+      className={`fixed left-0 top-14 bottom-0 w-[200px] z-40 hidden md:flex flex-col py-4 px-3 pb-28 chrome-sidebar border-r overflow-y-auto transition-transform duration-300 ease-out will-change-transform ${
+        isOpen ? "translate-x-0" : "-translate-x-full pointer-events-none"
+      }`}
+      aria-hidden={!isOpen}
     >
       <div className="flex items-center justify-between px-2 mb-4">
         <div className="text-[10px] uppercase tracking-[1.5px] text-muted-foreground">Menu</div>

@@ -15,7 +15,7 @@ const MobileTabBar = () => {
 
   return (
     <nav
-      className="fixed left-0 right-0 bottom-0 z-40 flex items-center justify-around h-14 md:hidden chrome-surface-strong border-t"
+      className="fixed left-0 right-0 bottom-0 z-40 flex items-center justify-around h-14 md:hidden chrome-surface-strong border-t pb-[env(safe-area-inset-bottom)]"
       aria-label="Mobile navigation"
     >
       {tabs.map(({ icon: Icon, label, path }) => {
@@ -27,9 +27,14 @@ const MobileTabBar = () => {
             onClick={() => navigate(path)}
             className="flex flex-col items-center gap-0.5 py-1 min-w-[56px]"
           >
-            {isActive && <span className="w-1 h-1 rounded-full bg-gold mb-0.5" />}
+            <span
+              className={`w-1 h-1 rounded-full mb-0.5 ${isActive ? "bg-gold" : "bg-transparent"}`}
+              aria-hidden
+            />
             <Icon className={`w-5 h-5 ${isActive ? "text-cream" : "text-muted-foreground"}`} />
-            <span className={`text-[10px] ${isActive ? "text-cream" : "text-muted-foreground"}`}>{label}</span>
+            <span className={`text-[10px] ${isActive ? "text-cream" : "text-muted-foreground"}`}>
+              {label}
+            </span>
           </button>
         );
       })}
