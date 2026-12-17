@@ -23,21 +23,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).send("Method not allowed");
   }
 
-  const rawKey = typeof req.query.key === "string" ? req.query.key : null;
-  if (!rawKey || !isValidMediaKey(rawKey)) return res.status(400).send("Invalid key");
-  if (!hasCredentials()) {
-    return res.status(500).send("MEGA S4 credentials missing in Vercel env");
-  }
-
-  const format = typeof req.query.format === "string" ? req.query.format : "";
-  // Client resolveMediaUrl expects JSON { url } — return same-origin proxy (presign 403s on MEGA)
-  if (format === "json") {
-    res.setHeader("Cache-Control", "private, max-age=60");
-    return res.status(200).json({ url: proxyMediaUrl(rawKey), key: rawKey });
-  }
-
   try {
-    const client = createS3();
+    const rawKey = typeof req.query.key === "string" ? req.query.key : null;
+    if (!rawKey || !isValidMediaKey(rawKey)) return res.status(400).send("Invalid key");
+    if (!hasCredentials()) {
+      return res.status(500).send("MEGA S4 credentials missing in Vercel env");
+    }
+
+    const format = typeof req.query.format === "string" ? req.query.format : "";
+    // Client resolveMediaUrl expects JSON { url } — same-origin proxy (bucket is private)
+    if (format === "json") {
+      res.setHeader("Cache-Control", "private, max-age=60");
+      return res.status(200).json({ url: proxyMediaUrl(rawKey), key: rawKey });
+    }
+
+    const client = await createS3();
     const bucket = bucketName();
     const size = await headSize(client, bucket, rawKey);
     const contentType = contentTypeForKey(rawKey);

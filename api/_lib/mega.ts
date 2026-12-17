@@ -1,9 +1,14 @@
-import { S3Client, GetObjectCommand, HeadObjectCommand } from "@aws-sdk/client-s3";
-import { isValidMediaKey } from "../../src/lib/media";
-
-export { isValidMediaKey };
+import type { S3Client } from "@aws-sdk/client-s3";
 
 const IMAGE_EXT = /\.(jpe?g|png|webp|gif)$/i;
+
+/** Reject path traversal and malformed keys before touching MEGA. */
+export function isValidMediaKey(key: string): boolean {
+  if (!key || key.length > 2048) return false;
+  if (key.startsWith("/") || key.includes("..") || key.includes("\\") || key.includes("\0")) return false;
+  if (/^https?:\/\//i.test(key)) return false;
+  return true;
+}
 
 export function isImageKey(key: string) {
   return IMAGE_EXT.test(key);
@@ -11,20 +16,6 @@ export function isImageKey(key: string) {
 
 export function env(name: string, fallback = ""): string {
   return process.env[name] || fallback;
-}
-
-export function createS3() {
-  return new S3Client({
-    region: env("MEGA_S4_REGION", "eu-amsterdam-2"),
-    endpoint: env("MEGA_S4_ENDPOINT", "https://s3.eu-amsterdam-2.megas4.com"),
-    forcePathStyle: env("MEGA_S4_FORCE_PATH_STYLE", "true") !== "false",
-    credentials: {
-      accessKeyId: env("MEGA_S4_ACCESS_KEY_ID"),
-      secretAccessKey: env("MEGA_S4_SECRET_KEY"),
-    },
-    requestChecksumCalculation: "WHEN_REQUIRED",
-    responseChecksumValidation: "WHEN_REQUIRED",
-  });
 }
 
 export function bucketName() {
@@ -62,7 +53,24 @@ export function parseRange(header: string | undefined, size: number) {
   return { start, end };
 }
 
+/** Lazy-load AWS SDK so credential/json routes do not crash on import. */
+export async function createS3(): Promise<S3Client> {
+  const { S3Client } = await import("@aws-sdk/client-s3");
+  return new S3Client({
+    region: env("MEGA_S4_REGION", "eu-amsterdam-2"),
+    endpoint: env("MEGA_S4_ENDPOINT", "https://s3.eu-amsterdam-2.megas4.com"),
+    forcePathStyle: env("MEGA_S4_FORCE_PATH_STYLE", "true") !== "false",
+    credentials: {
+      accessKeyId: env("MEGA_S4_ACCESS_KEY_ID"),
+      secretAccessKey: env("MEGA_S4_SECRET_KEY"),
+    },
+    requestChecksumCalculation: "WHEN_REQUIRED",
+    responseChecksumValidation: "WHEN_REQUIRED",
+  });
+}
+
 export async function headSize(client: S3Client, bucket: string, key: string) {
+  const { HeadObjectCommand } = await import("@aws-sdk/client-s3");
   const head = await client.send(new HeadObjectCommand({ Bucket: bucket, Key: key }));
   return Number(head.ContentLength || 0);
 }
@@ -73,6 +81,7 @@ export async function getObjectBytes(
   key: string,
   range?: { start: number; end: number },
 ) {
+  const { GetObjectCommand } = await import("@aws-sdk/client-s3");
   const obj = await client.send(
     new GetObjectCommand({
       Bucket: bucket,
@@ -84,7 +93,7 @@ export async function getObjectBytes(
   return Buffer.from(await obj.Body.transformToByteArray());
 }
 
-/** Same-origin playable URL — MEGA presigned URLs 403 in the browser. */
+/** Same-origin playable URL — MEGA objects are private. */
 export function proxyMediaUrl(key: string) {
   return `/api/media?key=${encodeURIComponent(key)}`;
 }
