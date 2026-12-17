@@ -32,3 +32,4 @@ scripts/bucket-lsf.txt
 *.njsproj
 *.sln
 *.sw?
+.vercel
