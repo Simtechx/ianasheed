@@ -185,11 +185,16 @@ const ContentSections = ({ activeMood, currentTrack, isPlaying, onPlayTrack }: C
           {languages.map((lang) => (
             <div
               key={lang.name}
-              className="media-tile w-[180px] h-[90px] flex-shrink-0 card-hover cursor-pointer"
+              className={`media-tile w-[180px] h-[90px] flex-shrink-0 card-hover cursor-pointer ${
+                lang.image ? "has-cover" : ""
+              }`}
               style={{
-                background: "linear-gradient(135deg, #2D1F45, #3D2A5C)",
+                background: lang.image
+                  ? undefined
+                  : "linear-gradient(135deg, #2D1F45, #3D2A5C)",
                 ["--tile-light" as string]:
                   "linear-gradient(145deg, #f4effa 0%, #e4daf3 55%, #d8ccec 100%)",
+                ["--cover-url" as string]: lang.image ? `url(${lang.image})` : "none",
               }}
               onClick={() => navigate("/languages")}
             >

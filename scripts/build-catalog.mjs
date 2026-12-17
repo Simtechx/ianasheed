@@ -23,19 +23,30 @@ function slugify(value) {
 }
 
 function stripArtistPrefix(name) {
-  return name.replace(/^\d+\s*-\s*/, "").replace(/\s+N$/i, "").trim();
+  return name
+    .replace(/^\d+\s*-\s*/, "")
+    .replace(/^-+/, "")
+    .replace(/\s+N$/i, "")
+    .trim();
 }
 
 function cleanTitle(filename) {
   const base = filename.replace(AUDIO_RE, "");
   return base
-    .replace(/^\d+\s*[-_.]\s*/, "")
+    .replace(/^\d+\s*[-_.]?\s+/, "")
     .replace(/_Vocal$/i, "")
+    .replace(/\s*[-–—]\s*Abdussalam_737 Official.*$/i, "")
     .replace(
-      /\s*[-–—]\s*(Maher Zain|Sami Yusuf|Ahmed Bukhatir|Muhammad Al Muqit|Maulana Imtiyaz Sidat|Mishary Rashid Alafasy).*$/i,
+      /\s*[-–—]\s*(Maher Zain|Sami Yusuf|Ahmed Bukhatir|Muhammad Al Muqit|Maulana Imtiyaz Sidat|Mishary Rashid Alafasy|Abdus Salam|Abdussalam).*$/i,
       "",
     )
     .trim();
+}
+
+/** Primary title token used for thumb matching (before artist / channel suffixes). */
+function primaryTitleToken(title) {
+  const cut = title.split(/\s*[-–—]\s*/)[0] || title;
+  return cut.replace(/\s*\(.*?\)\s*/g, " ").replace(/\s+/g, " ").trim();
 }
 
 function normalizeForMatch(value) {
@@ -112,17 +123,34 @@ for (const key of thumbs) {
   }
 }
 
-function firstThumbIn(prefix) {
-  return thumbs.find((t) => t.startsWith(prefix)) || null;
+function isQuranPlateThumb(key) {
+  const file = (key.split("/").pop() || "").toLowerCase();
+  return /^\d{3}\b/.test(file) || /\bsurah\b|\bquran\b/.test(file);
+}
+
+function firstThumbIn(prefix, { skipQuranArt = true } = {}) {
+  const hit = thumbs.find((t) => {
+    if (!t.startsWith(prefix)) return false;
+    if (!t.split("/").pop()) return false;
+    if (skipQuranArt && isQuranPlateThumb(t)) return false;
+    return true;
+  });
+  // Never fall back to Quran chapter plates as a language placeholder.
+  return hit || null;
 }
 
 const languageDefaults = {
   Arabic: firstThumbIn("Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/"),
   English: firstThumbIn("Nasheed Thumbnails/02 - English Nasheed Thumbnails/"),
-  Urdu: firstThumbIn("Nasheed Thumbnails/03 - Urdu Nasheed Thumbnails/"),
+  Urdu:
+    firstThumbIn("Nasheed Thumbnails/03 - Urdu Nasheed Thumbnails/") ||
+    firstThumbIn("Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/"),
   kids: firstThumbIn("Nasheed Thumbnails/04 - Kids iAnasheed Thumbs/"),
   new: firstThumbIn("Nasheed Thumbnails/05 - New Arabic iAnasheed Thumbs/"),
-  default: thumbs[0] || null,
+  default:
+    firstThumbIn("Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/") ||
+    thumbs.find((t) => !isQuranPlateThumb(t)) ||
+    null,
 };
 
 function findThumbByNorm(candidates) {
@@ -138,31 +166,39 @@ function findThumbByNorm(candidates) {
  * @returns {{ coverKey: string|null, coverMatch: 'dedicated'|'album'|'artist'|'language'|'default'|'none' }}
  */
 function findCover(title, artist, album, language, category) {
+  const primary = primaryTitleToken(title);
   const titleNorm = normalizeForMatch(title);
+  const primaryNorm = normalizeForMatch(primary);
   const artistNorm = normalizeForMatch(artist);
   const albumNorm = album ? normalizeForMatch(album) : "";
 
-  // 1) Dedicated track thumb
+  // 1) Dedicated track thumb — full title, primary token, and artist+title forms
   const trackHit = findThumbByNorm([
+    primaryNorm,
     titleNorm,
+    normalizeForMatch(`${artist} ${primary}`),
     normalizeForMatch(`${artist} ${title}`),
+    normalizeForMatch(`${artist} - ${primary}`),
     normalizeForMatch(`${artist} - ${title}`),
   ]);
   if (trackHit) return { coverKey: trackHit, coverMatch: "dedicated" };
 
-  if (titleNorm && titleNorm.length >= 5) {
+  const matchCandidates = [primaryNorm, titleNorm].filter((n) => n && n.length >= 4);
+  if (matchCandidates.length) {
     let best;
     let bestScore = Infinity;
     for (const [norm, key] of thumbIndex) {
-      if (norm.length < 5) continue;
-      const longer = Math.max(norm.length, titleNorm.length);
-      const shorter = Math.min(norm.length, titleNorm.length);
-      if (longer / shorter > 1.35) continue;
-      if (norm.includes(titleNorm) || titleNorm.includes(norm)) {
-        const score = Math.abs(norm.length - titleNorm.length);
-        if (score < bestScore) {
-          bestScore = score;
-          best = key;
+      if (norm.length < 4) continue;
+      for (const candidate of matchCandidates) {
+        const longer = Math.max(norm.length, candidate.length);
+        const shorter = Math.min(norm.length, candidate.length);
+        if (longer / shorter > 1.45) continue;
+        if (norm.includes(candidate) || candidate.includes(norm)) {
+          const score = Math.abs(norm.length - candidate.length);
+          if (score < bestScore) {
+            bestScore = score;
+            best = key;
+          }
         }
       }
     }

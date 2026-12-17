@@ -432,7 +432,8 @@
 .media-tile.has-cover {
   background-color: #2d1f45;
   background-image:
-    linear-gradient(180deg, rgba(12, 8, 20, 0.18) 0%, rgba(12, 8, 20, 0.28) 42%, rgba(12, 8, 20, 0.82) 100%),
+    radial-gradient(ellipse 55% 45% at 92% 8%, rgba(12, 8, 20, 0.55), transparent 70%),
+    linear-gradient(180deg, rgba(12, 8, 20, 0.22) 0%, rgba(12, 8, 20, 0.28) 42%, rgba(12, 8, 20, 0.82) 100%),
     var(--cover-url);
   background-size: cover;
   background-position: center;
@@ -450,6 +451,20 @@
 
 .media-tile-badge {
   color: hsl(var(--gold));
+  padding: 0.2rem 0.45rem;
+  border-radius: 0.4rem;
+  background: rgba(12, 8, 20, 0.62);
+  border: 1px solid rgba(243, 238, 230, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+html:not(.dark) .media-tile.has-cover .media-tile-badge,
+.dark .media-tile.has-cover .media-tile-badge {
+  color: hsl(var(--gold));
+  background: rgba(12, 8, 20, 0.66);
 }
 
 /* Day mode: soft tinted blocks (not dark slabs) */
@@ -479,7 +494,8 @@ html:not(.dark) .media-tile::after {
 html:not(.dark) .media-tile.has-cover {
   background-color: #2d1f45 !important;
   background-image:
-    linear-gradient(180deg, rgba(12, 8, 20, 0.18) 0%, rgba(12, 8, 20, 0.28) 42%, rgba(12, 8, 20, 0.82) 100%),
+    radial-gradient(ellipse 55% 45% at 92% 8%, rgba(12, 8, 20, 0.55), transparent 70%),
+    linear-gradient(180deg, rgba(12, 8, 20, 0.22) 0%, rgba(12, 8, 20, 0.28) 42%, rgba(12, 8, 20, 0.82) 100%),
     var(--cover-url) !important;
   background-size: cover !important;
   background-position: center !important;

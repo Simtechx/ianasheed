@@ -1,6 +1,6 @@
 import { Play, Pause, SkipBack, SkipForward, Volume2, VolumeX, X, Heart } from "lucide-react";
 import { Track, formatDuration } from "@/data/mockData";
-import { mediaUrl } from "@/lib/media";
+import { mediaUrl, resolveMediaUrl } from "@/lib/media";
 import CoverImage from "@/components/CoverImage";
 import { useLibrary } from "@/contexts/LibraryContext";
 import { useEffect, useRef, useState } from "react";
@@ -40,33 +40,53 @@ const AudioPlayer = ({
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [loadError, setLoadError] = useState(false);
+  const [sourceEpoch, setSourceEpoch] = useState(0);
   const [volume, setVolume] = useState(0.7);
   const [muted, setMuted] = useState(false);
   const { isFavourite, toggleFavourite } = useLibrary();
 
-  const audioSrc = track ? mediaUrl(track.audioKey) : undefined;
   const open = Boolean(track);
 
-  // Load source only when the track changes — do not call play() here.
+  // Resolve the signed URL for this track's audioKey so UI title and audio stay aligned.
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio || !track) return;
 
+    const trackId = track.id;
+    const audioKey = track.audioKey;
+    let cancelled = false;
+    playGenRef.current += 1;
+    const gen = playGenRef.current;
+
     setLoadError(false);
     setCurrentTime(0);
     setDuration(0);
-    playGenRef.current += 1;
-
-    if (!audioSrc) {
-      setLoadError(true);
-      return;
-    }
-
-    audio.src = audioSrc;
+    audio.removeAttribute("src");
+    delete audio.dataset.trackId;
+    delete audio.dataset.audioKey;
     audio.load();
-  }, [track?.id, audioSrc, track]);
 
-  // Pause / resume only — ignore AbortError from interrupted play().
+    void (async () => {
+      const signed = await resolveMediaUrl(audioKey);
+      const src = signed || mediaUrl(audioKey);
+      if (cancelled || gen !== playGenRef.current) return;
+      if (!src) {
+        setLoadError(true);
+        return;
+      }
+      audio.dataset.trackId = trackId;
+      audio.dataset.audioKey = audioKey;
+      audio.src = src;
+      audio.load();
+      setSourceEpoch((n) => n + 1);
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [track?.id, track?.audioKey, track]);
+
+  // Pause / resume once the matching source is bound — ignore AbortError from interrupted play().
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio || !track) return;
@@ -75,6 +95,8 @@ const AudioPlayer = ({
       audio.pause();
       return;
     }
+
+    if (audio.dataset.trackId !== track.id || !audio.getAttribute("src")) return;
 
     if (audio.ended || (audio.duration > 0 && audio.currentTime >= audio.duration - 0.05)) {
       audio.currentTime = 0;
@@ -86,7 +108,7 @@ const AudioPlayer = ({
       if (isAbortError(err)) return;
       setLoadError(true);
     });
-  }, [isPlaying, track]);
+  }, [isPlaying, track, track?.id, sourceEpoch]);
 
   useEffect(() => {
     const audio = audioRef.current;

@@ -199,10 +199,17 @@ const arabicNames: Record<string, string> = {
   Urdu: "اردو",
 };
 
+const languageImages: Record<string, string> = {
+  Arabic: "/languages/arabic.webp",
+  English: "/languages/english.webp",
+  Urdu: "/languages/urdu.webp",
+};
+
 export const languages = (catalog.languages as { name: string; trackCount: number }[]).map((l) => ({
   name: l.name,
   arabicName: arabicNames[l.name] || l.name,
   trackCount: l.trackCount,
+  image: languageImages[l.name] || null,
 }));
 
 export function formatDuration(seconds: number): string {

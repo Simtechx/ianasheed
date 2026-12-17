@@ -10,7 +10,7 @@ interface CoverImageProps {
   priority?: boolean;
 }
 
-/** Cover art from MEGA — resolves to a direct signed URL and fades in. */
+/** Cover art from MEGA — prefers a direct signed URL, falls back to /api/media. */
 const CoverImage = ({
   coverKey,
   alt = "",
@@ -23,11 +23,9 @@ const CoverImage = ({
     () => getCachedMediaUrl(coverKey) ?? fallbackSrc,
   );
   const [failed, setFailed] = useState(false);
-  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     setFailed(false);
-    setLoaded(false);
     const cached = getCachedMediaUrl(coverKey);
     setSrc(cached ?? mediaUrl(coverKey));
 
@@ -55,20 +53,16 @@ const CoverImage = ({
       alt={alt}
       width={300}
       height={300}
-      className={`${className} transition-opacity duration-300 ease-out ${
-        loaded ? "opacity-100" : "opacity-0"
-      }`}
+      className={className}
       style={{ aspectRatio: "1 / 1" }}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
       decoding="async"
       referrerPolicy="no-referrer"
-      onLoad={() => setLoaded(true)}
       onError={() => {
-        // If direct URL fails, retry once via redirect endpoint.
+        // If direct signed URL fails, retry once via same-origin redirect.
         if (src !== fallbackSrc && fallbackSrc) {
           setSrc(fallbackSrc);
-          setLoaded(false);
           return;
         }
         setFailed(true);
