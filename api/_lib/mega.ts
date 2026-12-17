@@ -16,7 +16,7 @@ export function env(name: string, fallback = ""): string {
 export function createS3() {
   return new S3Client({
     region: env("MEGA_S4_REGION", "eu-amsterdam-2"),
-    endpoint: env("MEGA_S4_ENDPOINT"),
+    endpoint: env("MEGA_S4_ENDPOINT", "https://s3.eu-amsterdam-2.megas4.com"),
     forcePathStyle: env("MEGA_S4_FORCE_PATH_STYLE", "true") !== "false",
     credentials: {
       accessKeyId: env("MEGA_S4_ACCESS_KEY_ID"),
