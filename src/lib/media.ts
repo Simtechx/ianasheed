@@ -7,12 +7,27 @@ export function isValidMediaKey(key: string): boolean {
 }
 
 /**
- * Sync fallback URL (redirect hop). Prefer `resolveMediaUrl` / cached signed URLs
- * so the browser talks to MEGA directly after one resolve.
+ * Same-origin media URL. `/api/media` prefers B2 (`ianasheed/…`) then MEGA.
+ * Audio stays same-origin so HTML5 seek works (302 to B2/MEGA breaks seek without CORS).
  */
 export function mediaUrl(key: string | null | undefined): string | undefined {
   if (!key || !isValidMediaKey(key)) return undefined;
   return `/api/media?key=${encodeURIComponent(key)}`;
+}
+
+/** Fire-and-forget: copy track into B2 so the next play is a cache hit. */
+export function mediaWarmUrl(key: string | null | undefined): string | undefined {
+  if (!key || !isValidMediaKey(key)) return undefined;
+  return `/api/media-warm?key=${encodeURIComponent(key)}`;
+}
+
+/** Best-effort warm; never blocks playback. */
+export function warmMediaInBackground(key: string | null | undefined) {
+  const url = mediaWarmUrl(key);
+  if (!url || typeof fetch === "undefined") return;
+  void fetch(url, { method: "GET", credentials: "same-origin" }).catch(() => {
+    /* warm is optional */
+  });
 }
 
 type CacheEntry = { url: string; expiresAt: number };

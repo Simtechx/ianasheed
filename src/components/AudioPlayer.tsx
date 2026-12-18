@@ -1,6 +1,6 @@
 import { Play, Pause, SkipBack, SkipForward, Volume2, VolumeX, X, Heart } from "lucide-react";
 import { Track, formatDuration } from "@/data/mockData";
-import { mediaUrl, resolveMediaUrl } from "@/lib/media";
+import { mediaUrl, warmMediaInBackground } from "@/lib/media";
 import CoverImage from "@/components/CoverImage";
 import { useLibrary } from "@/contexts/LibraryContext";
 import { useEffect, useRef, useState } from "react";
@@ -47,16 +47,14 @@ const AudioPlayer = ({
 
   const open = Boolean(track);
 
-  // Resolve the signed URL for this track's audioKey so UI title and audio stay aligned.
+  // Bind same-origin /api/media for this track's audioKey (B2-preferring proxy; seek-safe).
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio || !track) return;
 
     const trackId = track.id;
     const audioKey = track.audioKey;
-    let cancelled = false;
     playGenRef.current += 1;
-    const gen = playGenRef.current;
 
     setLoadError(false);
     setCurrentTime(0);
@@ -66,24 +64,18 @@ const AudioPlayer = ({
     delete audio.dataset.audioKey;
     audio.load();
 
-    void (async () => {
-      const signed = await resolveMediaUrl(audioKey);
-      const src = signed || mediaUrl(audioKey);
-      if (cancelled || gen !== playGenRef.current) return;
-      if (!src) {
-        setLoadError(true);
-        return;
-      }
-      audio.dataset.trackId = trackId;
-      audio.dataset.audioKey = audioKey;
-      audio.src = src;
-      audio.load();
-      setSourceEpoch((n) => n + 1);
-    })();
+    const src = mediaUrl(audioKey);
+    if (!src) {
+      setLoadError(true);
+      return;
+    }
 
-    return () => {
-      cancelled = true;
-    };
+    audio.dataset.trackId = trackId;
+    audio.dataset.audioKey = audioKey;
+    audio.src = src;
+    audio.load();
+    setSourceEpoch((n) => n + 1);
+    warmMediaInBackground(audioKey);
   }, [track?.id, track?.audioKey, track]);
 
   // Pause / resume once the matching source is bound — ignore AbortError from interrupted play().
