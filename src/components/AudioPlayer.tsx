@@ -145,7 +145,7 @@ const AudioPlayer = ({
 
   return (
     <div
-      className={`fixed left-0 right-0 z-50 bottom-14 md:bottom-0 h-[64px] md:h-[76px] flex items-center px-3 sm:px-4 md:px-6 chrome-player border-t gap-2 md:gap-3 pb-[env(safe-area-inset-bottom)] transition-[transform,opacity] duration-300 ease-out ${
+      className={`fixed inset-x-0 z-50 bottom-[calc(3.75rem+env(safe-area-inset-bottom))] lg:bottom-0 h-16 md:h-[76px] flex items-center px-3 sm:px-4 md:px-6 chrome-player border-t gap-2 md:gap-3 transition-[transform,opacity] duration-300 ease-out ${
         open
           ? "translate-y-0 opacity-100"
           : "translate-y-full opacity-0 pointer-events-none"

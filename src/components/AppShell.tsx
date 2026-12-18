@@ -2,15 +2,21 @@ import { Outlet, useLocation } from "react-router-dom";
 import { Suspense, useEffect, useState } from "react";
 import TopBar from "@/components/TopBar";
 import Sidebar from "@/components/Sidebar";
+import NavLinks from "@/components/NavLinks";
+import ShellBrand from "@/components/ShellBrand";
 import AudioPlayer from "@/components/AudioPlayer";
 import MobileTabBar from "@/components/MobileTabBar";
 import SiteFooter from "@/components/SiteFooter";
 import PageSeo from "@/components/PageSeo";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useSidebar } from "@/contexts/SidebarContext";
-
-/** Stable bottom chrome height so opening the player never shifts page content. */
-const MAIN_PAD = "pb-[140px] md:pb-[100px]";
+import { cn } from "@/lib/utils";
 
 const RouteFallback = () => (
   <div className="px-4 py-16 min-h-[40vh] flex items-center justify-center" aria-busy="true">
@@ -24,10 +30,11 @@ const RouteFallback = () => (
 
 const AppShell = () => {
   const { currentTrack, isPlaying, togglePlay, playNext, playPrevious, closePlayer } = usePlayer();
-  const { isOpen } = useSidebar();
   const { pathname } = useLocation();
+  const [drawer, setDrawer] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   const skipFirstFade = useRefTrueOnce();
+  const hasPlayer = Boolean(currentTrack);
 
   useEffect(() => {
     if (skipFirstFade.current) {
@@ -52,26 +59,68 @@ const AppShell = () => {
     };
   }, [pathname]);
 
+  // Close the modal drawer when crossing into desktop chrome.
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => {
+      if (mq.matches) setDrawer(false);
+    };
+    onChange();
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   return (
-    <div className="min-h-screen bg-background grain-overlay overflow-x-hidden">
+    <div className="min-h-dvh bg-background grain-overlay overflow-x-hidden">
       <PageSeo />
-      <TopBar />
-      <Sidebar />
-      <main
-        className={`pt-14 ${MAIN_PAD} transition-[padding] duration-300 ease-out ${
-          isOpen ? "md:pl-[200px]" : ""
-        }`}
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-cream focus:px-4 focus:py-2 focus:text-background"
       >
-        <Suspense fallback={<RouteFallback />}>
-          <div
-            className={`transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none ${
-              pageVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1"
-            }`}
-          >
-            <Outlet />
+        Skip to content
+      </a>
+
+      <Sidebar />
+
+      <Sheet open={drawer} onOpenChange={setDrawer}>
+        <SheetContent
+          side="left"
+          className="flex w-72 flex-col gap-0 border-[var(--chrome-border)] chrome-sidebar p-0 text-cream [&>button]:text-cream"
+        >
+          <SheetHeader className="border-b border-[var(--chrome-border)] p-4 text-left">
+            <SheetTitle className="sr-only">Navigation</SheetTitle>
+            <SheetDescription className="sr-only">Browse the iAnasheed library</SheetDescription>
+            <ShellBrand onNavigate={() => setDrawer(false)} />
+          </SheetHeader>
+          <div className="min-h-0 flex-1 overflow-y-auto p-3 pb-8">
+            <NavLinks onNavigate={() => setDrawer(false)} />
           </div>
-        </Suspense>
-      </main>
+        </SheetContent>
+      </Sheet>
+
+      <div className="shell-offset transition-[padding] duration-200 lg:pl-60">
+        <TopBar onOpenDrawer={() => setDrawer(true)} />
+        <main
+          id="main"
+          className={cn(
+            "shell-main transition-[padding] duration-300 ease-out",
+            hasPlayer
+              ? "pb-[calc(8.75rem+env(safe-area-inset-bottom))] lg:pb-28"
+              : "pb-[calc(7.5rem+env(safe-area-inset-bottom))] lg:pb-20",
+          )}
+        >
+          <Suspense fallback={<RouteFallback />}>
+            <div
+              className={`transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none ${
+                pageVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1"
+              }`}
+            >
+              <Outlet />
+            </div>
+          </Suspense>
+        </main>
+      </div>
+
       <AudioPlayer
         track={currentTrack}
         isPlaying={isPlaying}

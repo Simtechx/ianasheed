@@ -95,6 +95,9 @@ const html = `<!doctype html>
           var stored = localStorage.getItem("ianasheed-theme");
           var dark = stored ? stored !== "light" : true;
           document.documentElement.classList.toggle("dark", dark);
+          if (localStorage.getItem("ianasheed_sidebar_collapsed") === "1") {
+            document.documentElement.classList.add("sidebar-collapsed");
+          }
         } catch (e) {
           document.documentElement.classList.add("dark");
         }

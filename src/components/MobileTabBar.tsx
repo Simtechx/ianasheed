@@ -1,41 +1,30 @@
-import { Compass, Search, Library, Shapes, Heart } from "lucide-react";
-import { useNavigate, useLocation } from "react-router-dom";
-
-const tabs = [
-  { icon: Compass, label: "Home", path: "/" },
-  { icon: Search, label: "Search", path: "/search" },
-  { icon: Library, label: "Collections", path: "/collections" },
-  { icon: Shapes, label: "Kids", path: "/kids" },
-  { icon: Heart, label: "Favourites", path: "/favourites" },
-];
+import { NavLink, useLocation } from "react-router-dom";
+import { BOTTOM_TABS } from "@/lib/nav";
+import { cn } from "@/lib/utils";
 
 const MobileTabBar = () => {
-  const navigate = useNavigate();
   const { pathname } = useLocation();
 
   return (
     <nav
-      className="fixed left-0 right-0 bottom-0 z-40 flex items-center justify-around h-14 md:hidden chrome-surface-strong border-t pb-[env(safe-area-inset-bottom)]"
-      aria-label="Mobile navigation"
+      aria-label="Shortcuts"
+      className="fixed inset-x-0 bottom-0 z-40 grid h-[calc(3.75rem+env(safe-area-inset-bottom))] grid-cols-5 border-t chrome-surface-strong pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
-      {tabs.map(({ icon: Icon, label, path }) => {
-        const isActive = pathname === path;
+      {BOTTOM_TABS.map(({ icon: Icon, label, path }) => {
+        const isActive = path === "/" ? pathname === "/" : pathname.startsWith(path);
         return (
-          <button
+          <NavLink
             key={path}
-            type="button"
-            onClick={() => navigate(path)}
-            className="flex flex-col items-center gap-0.5 py-1 min-w-[56px]"
+            to={path}
+            end={path === "/"}
+            className={cn(
+              "flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors",
+              isActive ? "text-gold" : "text-muted-foreground",
+            )}
           >
-            <span
-              className={`w-1 h-1 rounded-full mb-0.5 ${isActive ? "bg-gold" : "bg-transparent"}`}
-              aria-hidden
-            />
-            <Icon className={`w-5 h-5 ${isActive ? "text-cream" : "text-muted-foreground"}`} />
-            <span className={`text-[10px] ${isActive ? "text-cream" : "text-muted-foreground"}`}>
-              {label}
-            </span>
-          </button>
+            <Icon className="size-5" aria-hidden />
+            {label}
+          </NavLink>
         );
       })}
     </nav>

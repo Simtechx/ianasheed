@@ -1,14 +1,19 @@
-import { Search, PanelLeftClose, PanelLeft, Sun, Moon } from "lucide-react";
+import { Menu, Moon, PanelLeft, Search, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { FormEvent, useEffect, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import BrandLogo from "@/components/BrandLogo";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useSidebar } from "@/contexts/SidebarContext";
+import { pageLabel } from "@/lib/nav";
 
-const TopBar = () => {
-  const { isOpen, toggle } = useSidebar();
+type TopBarProps = {
+  onOpenDrawer: () => void;
+};
+
+const TopBar = ({ onOpenDrawer }: TopBarProps) => {
+  const { collapsed, toggleCollapsed } = useSidebar();
   const { theme, setTheme, resolvedTheme } = useTheme();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [params] = useSearchParams();
   const [mounted, setMounted] = useState(false);
   const [query, setQuery] = useState(params.get("q") || "");
@@ -25,67 +30,57 @@ const TopBar = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 flex items-center gap-2 h-14 px-3 sm:px-4 md:px-6 chrome-surface border-b">
-      <div className="flex items-center gap-2 min-w-0 shrink-0">
-        <button
-          type="button"
-          onClick={toggle}
-          className="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-xl text-cream transition-colors hover:bg-accent/15 border border-transparent hover:border-accent/25"
-          style={{ background: "hsl(var(--accent-purple) / 0.1)" }}
-          title={isOpen ? "Close sidebar" : "Open sidebar"}
-          aria-label={isOpen ? "Close sidebar" : "Open sidebar"}
-          aria-expanded={isOpen}
-        >
-          {isOpen ? <PanelLeftClose className="w-5 h-5" /> : <PanelLeft className="w-5 h-5" />}
-        </button>
-        <Link to="/" className="flex items-center gap-2 min-w-0" title="Home">
-          <BrandLogo className="w-8 h-8 sm:w-9 sm:h-9 rounded-full shrink-0 object-cover" />
-          <div className="hidden md:block min-w-0">
-            <div className="text-cream text-sm font-medium leading-tight">iAnasheed</div>
-            <div className="text-[9px] uppercase tracking-[1.5px] text-muted-foreground">Audio Library</div>
-          </div>
-        </Link>
-      </div>
-
-      <form onSubmit={submitSearch} className="flex-1 min-w-0 max-w-md mx-auto">
-        <div className="glass-1 flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full">
-          <Search className="w-4 h-4 text-muted-foreground shrink-0" />
+    <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b chrome-surface px-4 backdrop-blur-xl sm:px-6 lg:px-10">
+      <button
+        type="button"
+        onClick={onOpenDrawer}
+        aria-label="Open navigation"
+        className="grid size-10 shrink-0 place-items-center rounded-full border border-[var(--chrome-border)] bg-card/60 text-cream lg:hidden"
+      >
+        <Menu className="size-4" aria-hidden />
+      </button>
+      <button
+        type="button"
+        onClick={toggleCollapsed}
+        aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+        aria-pressed={collapsed}
+        className="hidden size-10 shrink-0 place-items-center rounded-full border border-[var(--chrome-border)] bg-card/60 text-cream hover:bg-accent/15 lg:grid"
+      >
+        <PanelLeft className="size-4" aria-hidden />
+      </button>
+      <p className="hidden shrink-0 text-sm font-semibold text-muted-foreground md:block">
+        {pageLabel(pathname)}
+      </p>
+      <div className="flex min-w-0 flex-1 justify-end gap-2">
+        <form onSubmit={submitSearch} role="search" className="relative min-w-0 flex-1 sm:max-w-md">
+          <Search
+            className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
+            aria-hidden
+          />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search Anasheed, artists, collections…"
-            className="bg-transparent text-sm text-cream placeholder:text-muted-foreground outline-none w-full min-w-0"
             aria-label="Search"
+            className="h-10 w-full rounded-full border border-[var(--chrome-border)] bg-card/60 pr-4 pl-10 text-sm text-cream outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
           />
-        </div>
-      </form>
-
-      <div className="flex justify-end items-center gap-1.5 sm:gap-2 shrink-0">
+        </form>
         <button
           type="button"
           onClick={() => setTheme(isDark ? "light" : "dark")}
-          className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl text-cream transition-colors hover:bg-accent/15 border border-transparent hover:border-accent/25"
-          style={{ background: "hsl(var(--accent-purple) / 0.1)" }}
+          className="grid size-10 shrink-0 place-items-center rounded-full border border-[var(--chrome-border)] bg-card/60 text-cream hover:bg-accent/15"
           title={isDark ? "Switch to light mode" : "Switch to dark mode"}
           aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
         >
           {!mounted ? (
-            <span className="w-[16px] h-[16px] sm:w-[18px] sm:h-[18px]" aria-hidden />
+            <span className="size-4" aria-hidden />
           ) : isDark ? (
-            <Sun className="w-[16px] h-[16px] sm:w-[18px] sm:h-[18px]" />
+            <Sun className="size-4" aria-hidden />
           ) : (
-            <Moon className="w-[16px] h-[16px] sm:w-[18px] sm:h-[18px]" />
+            <Moon className="size-4" aria-hidden />
           )}
         </button>
-        <Link
-          to="/favourites"
-          className="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden shrink-0 ring-1 ring-white/10"
-          title="Favourites"
-          aria-label="Favourites"
-        >
-          <BrandLogo className="w-full h-full object-cover" title="Favourites" />
-        </Link>
       </div>
     </header>
   );

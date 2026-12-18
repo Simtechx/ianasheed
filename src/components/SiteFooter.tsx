@@ -7,7 +7,7 @@ interface SiteFooterProps {
 
 const SiteFooter = ({ visible }: SiteFooterProps) => (
   <footer
-    className={`fixed left-0 right-0 z-40 h-11 flex items-center justify-between px-4 md:px-6 chrome-surface-strong border-t bottom-14 md:bottom-0 transition-[opacity,transform] duration-300 ease-out ${
+    className={`fixed inset-x-0 z-40 h-11 flex items-center justify-between px-4 lg:px-6 chrome-surface-strong border-t bottom-[calc(3.75rem+env(safe-area-inset-bottom))] lg:bottom-0 transition-[opacity,transform] duration-300 ease-out ${
       visible
         ? "opacity-100 translate-y-0"
         : "opacity-0 translate-y-2 pointer-events-none"
