@@ -56,6 +56,20 @@ const ROUTE_SEO: Record<string, Omit<PageSeoConfig, "path">> = {
 
 export function seoForPath(pathname: string): PageSeoConfig {
   const path = pathname.replace(/\/+$/, "") || "/";
+  if (path.startsWith("/artists/")) {
+    return {
+      title: `Artists — ${site.shortName}`,
+      description: "Browse Anasheed by artist and voice.",
+      path,
+    };
+  }
+  if (path.startsWith("/collections/")) {
+    return {
+      title: `Collections — ${site.shortName}`,
+      description: "Curated playlists of peaceful, uplifting Anasheed.",
+      path,
+    };
+  }
   const match = ROUTE_SEO[path] ?? {
     title: `Page not found — ${site.shortName}`,
     description: BRAND_DESCRIPTION,

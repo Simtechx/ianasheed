@@ -51,6 +51,8 @@ export const BOTTOM_TABS: NavItem[] = [
 
 export function pageLabel(pathname: string): string {
   if (pathname === "/") return "Home";
+  if (pathname.startsWith("/artists/")) return "Artists";
+  if (pathname.startsWith("/collections/")) return "Collections";
   const all = NAV_GROUPS.flatMap((section) => section.items);
   return all.find((item) => item.path !== "/" && pathname.startsWith(item.path))?.label ?? "iAnasheed";
 }

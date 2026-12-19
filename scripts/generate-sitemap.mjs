@@ -9,16 +9,25 @@ const paths = [...new Set([...appSource.matchAll(/<Route\s+path="([^"]+)"/g)].ma
   .filter((path) => path.startsWith("/") && !/[:*]/.test(path) && !excludedPaths.has(path))
   .filter((path) => !/^\/(admin|staff|internal|ops|console|manage|lovable|auth|api|webhooks)(\/|$)/.test(path));
 
-if (!paths.includes("/")) throw new Error("The sitemap must include the public home route.");
+const catalog = JSON.parse(readFileSync(new URL("../src/data/catalog.json", import.meta.url), "utf8"));
+for (const artist of catalog.artists || []) {
+  if (artist?.id) paths.push(`/artists/${artist.id}`);
+}
+for (const collectionId of ["c1", "c2", "c3", "c4", "c5", "c6"]) {
+  paths.push(`/collections/${collectionId}`);
+}
+
+const uniquePaths = [...new Set(paths)];
+if (!uniquePaths.includes("/")) throw new Error("The sitemap must include the public home route.");
 
 // No lastmod: the project has no authoritative page-specific modification dates.
 const xml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...paths.map((path) => `  <url><loc>${new URL(path, `${baseUrl}/`).href}</loc></url>`),
+  ...uniquePaths.map((path) => `  <url><loc>${new URL(path, `${baseUrl}/`).href}</loc></url>`),
   "</urlset>",
   "",
 ].join("\n");
 
 writeFileSync(new URL("../public/sitemap.xml", import.meta.url), xml);
-console.log(`sitemap.xml written (${paths.length} public pages)`);
+console.log(`sitemap.xml written (${uniquePaths.length} public pages)`);

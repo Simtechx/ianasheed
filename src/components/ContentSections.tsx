@@ -131,7 +131,7 @@ const ContentSections = ({ activeMood, currentTrack, isPlaying, onPlayTrack }: C
                   className="w-[200px] h-[130px]"
                   priority={index < 3}
                   onClick={() =>
-                    navigate(`/search?q=${encodeURIComponent(col.mood[0] || col.name)}`)
+                    navigate(`/collections/${col.id}`)
                   }
                 />
               </CarouselItem>
@@ -157,7 +157,7 @@ const ContentSections = ({ activeMood, currentTrack, isPlaying, onPlayTrack }: C
                 <button
                   type="button"
                   className="w-[96px] sm:w-[110px] text-center card-hover"
-                  onClick={() => navigate(`/search?q=${encodeURIComponent(artist.name)}`)}
+                  onClick={() => navigate(`/artists/${artist.id}`)}
                 >
                   <div className="w-[64px] h-[64px] sm:w-[72px] sm:h-[72px] rounded-full mx-auto glass-2 flex items-center justify-center mb-2">
                     <span className="text-xl sm:text-2xl font-serif text-cream opacity-60">{artist.initial}</span>

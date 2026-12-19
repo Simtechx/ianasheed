@@ -1,6 +1,6 @@
 # Tracks needing their own thumb
 
-Generated: 2026-12-17T10:41:47.222Z
+Generated: 2026-12-19T09:48:07.216Z
 
 Every track on the site **already has an image** (dedicated match, artist/album art, or language fallback).  
 This list is the backlog of tracks that still need a **dedicated per-track thumb** in MEGA.
@@ -23,8 +23,8 @@ npm run catalog
 | Cover quality | Count |
 |---|---|
 | Dedicated (own/near-exact thumb) | 519 |
-| Album art (correct album) | 528 |
-| Artist / Best-of art | 313 |
+| Album art (correct album) | 444 |
+| Artist / Best-of art | 397 |
 | Language placeholder | 1355 |
 | Global default | 0 |
 | None (should be 0) | 0 |
@@ -36,8 +36,8 @@ npm run catalog
 
 | Title | Current cover | Audio key |
 |---|---|---|
-| Lailahillallah | `Nasheed Thumbnails/05 - New Arabic iAnasheed Thumbs/Al-Khair (Goodness).jpg` (language) | `New Nasheeds/-Abdus Salaam N/Lailahillallah - Abdus Salam - Abdussalam_737 Official.mp3` |
-| Zikir Taubat Penenang Jiwa by Abdus Salam Official 2021 | `Nasheed Thumbnails/05 - New Arabic iAnasheed Thumbs/Al-Khair (Goodness).jpg` (language) | `New Nasheeds/-Abdus Salaam N/Zikir Taubat Penenang Jiwa by Abdus Salam Official 2021 - Abdussalam_737 Official.mp3` |
+| Lailahillallah | `Nasheed Thumbnails/05 - New Arabic iAnasheed Thumbs/Al-‘Afifah.jpg` (language) | `New Nasheeds/-Abdus Salaam N/Lailahillallah - Abdus Salam - Abdussalam_737 Official.mp3` |
+| Zikir Taubat Penenang Jiwa by Abdus Salam Official 2021 | `Nasheed Thumbnails/05 - New Arabic iAnasheed Thumbs/Al-‘Afifah.jpg` (language) | `New Nasheeds/-Abdus Salaam N/Zikir Taubat Penenang Jiwa by Abdus Salam Official 2021 - Abdussalam_737 Official.mp3` |
 
 ### Arabic / Abu Ali (47)
 
@@ -193,7 +193,7 @@ npm run catalog
 
 | Title | Current cover | Audio key |
 |---|---|---|
-| Nasheed Aya Man Yadda'i Al-Fahm Mishary Rashid Alafasy | `Nasheed Thumbnails/05 - New Arabic iAnasheed Thumbs/Al-Khair (Goodness).jpg` (language) | `New Nasheeds/Al Alafasy N/01 Nasheed Aya Man Yadda'i Al-Fahm Mishary Rashid Alafasy.mp3` |
+| Nasheed Aya Man Yadda'i Al-Fahm Mishary Rashid Alafasy | `Nasheed Thumbnails/05 - New Arabic iAnasheed Thumbs/Al-‘Afifah.jpg` (language) | `New Nasheeds/Al Alafasy N/01 Nasheed Aya Man Yadda'i Al-Fahm Mishary Rashid Alafasy.mp3` |
 
 ### Arabic / Benammi (9)
 
@@ -692,10 +692,10 @@ npm run catalog
 
 | Title | Current cover | Audio key |
 |---|---|---|
-| HD  “Dil Vich Allah” By Maulana Imtiyaz Sidat | `Nasheed Thumbnails/05 - New Arabic iAnasheed Thumbs/Al-Khair (Goodness).jpg` (language) | `New Nasheeds/-ML Imtiaz Sidat N/HD  “Dil Vich Allah” By Maulana Imtiyaz Sidat.mp3` |
-| Mum and Dad | `Nasheed Thumbnails/05 - New Arabic iAnasheed Thumbs/Al-Khair (Goodness).jpg` (language) | `New Nasheeds/-ML Imtiaz Sidat N/Mum and Dad - Maulana Imtiyaz Sidat.mp3` |
-| Mustafa ﷺ By Maulana Imtiyaz Sidat Ft. Ilyas Mao | `Nasheed Thumbnails/05 - New Arabic iAnasheed Thumbs/Al-Khair (Goodness).jpg` (language) | `New Nasheeds/-ML Imtiaz Sidat N/Mustafa ﷺ By Maulana Imtiyaz Sidat Ft. Ilyas Mao.mp3` |
-| Seeker of Knowledge | `Nasheed Thumbnails/05 - New Arabic iAnasheed Thumbs/Al-Khair (Goodness).jpg` (language) | `New Nasheeds/-ML Imtiaz Sidat N/Seeker of Knowledge - Maulana Imtiyaz Sidat.mp3` |
+| HD  “Dil Vich Allah” By Maulana Imtiyaz Sidat | `Nasheed Thumbnails/05 - New Arabic iAnasheed Thumbs/Al-‘Afifah.jpg` (language) | `New Nasheeds/-ML Imtiaz Sidat N/HD  “Dil Vich Allah” By Maulana Imtiyaz Sidat.mp3` |
+| Mum and Dad | `Nasheed Thumbnails/05 - New Arabic iAnasheed Thumbs/Al-‘Afifah.jpg` (language) | `New Nasheeds/-ML Imtiaz Sidat N/Mum and Dad - Maulana Imtiyaz Sidat.mp3` |
+| Mustafa ﷺ By Maulana Imtiyaz Sidat Ft. Ilyas Mao | `Nasheed Thumbnails/05 - New Arabic iAnasheed Thumbs/Al-‘Afifah.jpg` (language) | `New Nasheeds/-ML Imtiaz Sidat N/Mustafa ﷺ By Maulana Imtiyaz Sidat Ft. Ilyas Mao.mp3` |
+| Seeker of Knowledge | `Nasheed Thumbnails/05 - New Arabic iAnasheed Thumbs/Al-‘Afifah.jpg` (language) | `New Nasheeds/-ML Imtiaz Sidat N/Seeker of Knowledge - Maulana Imtiyaz Sidat.mp3` |
 
 ### Arabic / Moulana Imtiyaz Sidat (9)
 
@@ -715,91 +715,91 @@ npm run catalog
 
 | Title | Current cover | Audio key |
 |---|---|---|
-| Aanoka Zawjati | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/24 Aanoka Zawjati_Vocal.mp3` |
-| Adhan | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/59 Adhan_Vocal.mp3` |
-| Al Mashka | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/29 Al Mashka_Vocal.mp3` |
-| Allah Yasa'a | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/72 Allah Yasa'a_Vocal.mp3` |
-| An Nooru Basana | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/56 An Nooru Basana_Vocal.mp3` |
-| An Nuru | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/22 An Nuru_Vocal.mp3` |
-| Ana Muslimon | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/30 Ana Muslimon_Vocal.mp3` |
-| Asraaruhu | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/68 Asraaruhu_Vocal.mp3` |
-| Asraaruhu_Vocal (1) | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/68 Asraaruhu_Vocal (1).mp3` |
-| Bab Al Raja Nasheed for the Distressed | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/41 Bab Al Raja Nasheed for the Distressed_Vocal.mp3` |
-| Blessed Be Your Efforts | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/78 Blessed Be Your Efforts_Vocal.mp3` |
-| Blind | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/32 Blind_Vocal.mp3` |
-| Bride of Light | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/44 Bride of Light_Vocal.mp3` |
-| Burhān Nasheed – Muhammad Al-Muqit | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - Platinum Edition.jpg` (artist) | `New Nasheeds/Muhammad Al Muqit N/Burhān Nasheed – Muhammad Al-Muqit.mp3` |
-| Close Your Eyes | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/33 Close Your Eyes_Vocal.mp3` |
-| Daooni Unaji | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/13 Daooni Unaji_Vocal.mp3` |
-| Daral Hasanan | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/51 Daral Hasanan_Vocal.mp3` |
-| Determined & Steadfastness | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/90 Determined & Steadfastness_Vocal.mp3` |
-| Eid Nasheed | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/58 Eid Nasheed_Vocal.mp3` |
-| Fatayat | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/27 Fatayat_Vocal.mp3` |
-| Gaza Al Ahrari | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/53 Gaza Al Ahrari_Vocal.mp3` |
-| Gently Dad | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/50 Gently Dad_Vocal.mp3` |
-| Ghiraasun | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/69 Ghiraasun_Vocal.mp3` |
-| Ghiras Al Akhlaq | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/20 Ghiras Al Akhlaq_Vocal.mp3` |
-| Halaqat Al Bayan | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/60 Halaqat Al Bayan_Vocal.mp3` |
-| Harfeen | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/01 Harfeen_Vocal.mp3` |
-| Hassan Overflowed | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/77 Hassan Overflowed_Vocal.mp3` |
-| Hathalaat | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/14 Hathalaat_Vocal.mp3` |
-| Healing The Sick | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/64 Healing The Sick_Vocal.mp3` |
-| Hibi Ansar Al Huda | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/25 Hibi Ansar Al Huda_Vocal.mp3` |
-| Holom Aghar | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/12 Holom Aghar_Vocal.mp3` |
-| Inni Al Qalei Nas | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/34 Inni Al Qalei Nas_Vocal.mp3` |
-| Khafaqat Al Noor | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/10 Khafaqat Al Noor_Vocal.mp3` |
-| Ma Bayna Ayatil | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/70 Ma Bayna Ayatil_Vocal.mp3` |
-| Maa Al Qamar | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/21 Maa Al Qamar_Vocal.mp3` |
-| Madrasa Al Jamia | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/66 Madrasa Al Jamia_Vocal.mp3` |
-| Maulaya | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/35 Maulaya_Vocal.mp3` |
-| Muqit Ash-Shu'ara V69 to V104 | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/75 Muqit Ash-Shu'ara V69 to V104_Vocal.mp3` |
-| Musalla | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/11 Musalla_Vocal.mp3` |
-| My Arabic Language | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/82 My Arabic Language_Vocal.mp3` |
-| My Beloved Child | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/18 My Beloved Child_Vocal.mp3` |
-| My Lord Forgive Me | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/55 My Lord Forgive Me_Vocal.mp3` |
-| My Mother, How Much I Love Her | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/83 My Mother, How Much I Love Her_Vocal.mp3` |
-| Nabata | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/08 Nabata_Vocal.mp3` |
-| New Wedding Nasheed | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/09 New Wedding Nasheed_Vocal.mp3` |
-| Orphans | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/54 Orphans_Vocal.mp3` |
-| Path of Success | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/85 Path of Success_Vocal.mp3` |
-| Prison is either Paradise or Hell | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/36 Prison is either Paradise or Hell_Vocal.mp3` |
-| Qalami | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/19 Qalami_Vocal.mp3` |
-| Quraan Recitation | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/23 Quraan Recitation_Vocal.mp3` |
-| Rabii Al Quloob | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/45 Rabii Al Quloob_Vocal.mp3` |
-| Rahaat | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/05 Rahaat_Vocal.mp3` |
-| Rings Glory | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/81 Rings Glory_Vocal.mp3` |
-| Ruh Al Shabab | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/61 Ruh Al Shabab_Vocal.mp3` |
-| Salaamun Salaam | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/73 Salaamun Salaam_Vocal.mp3` |
-| Saudi Club Badge in Sharjah | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/89 Saudi Club Badge in Sharjah_Vocal.mp3` |
-| Sautal Fanami | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/52 Sautal Fanami_Vocal.mp3` |
-| Spices Club | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/86 Spices Club_Vocal.mp3` |
-| Syria Nasheed | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/17 Syria Nasheed_Vocal.mp3` |
-| Tahani Al Hob | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/02 Tahani Al Hob_Vocal.mp3` |
-| Taweel | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/38 Taweel_Vocal.mp3` |
-| Taweel Al Shawq | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/37 Taweel Al Shawq_Vocal.mp3` |
-| The Book Of Allah is My Constitution | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/49 The Book Of Allah is My Constitution_Vocal.mp3` |
-| The Broken | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/62 The Broken_Vocal.mp3` |
-| The Feelings of Love | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/48 The Feelings of Love_Vocal.mp3` |
-| The Land of Al Wakra | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/88 The Land of Al Wakra_Vocal.mp3` |
-| The Light of Guidance | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/84 The Light of Guidance_Vocal.mp3` |
-| The Source Of Faith | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/57 The Source Of Faith_Vocal.mp3` |
-| The Way of The Tears | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/63 The Way of The Tears_Vocal.mp3` |
-| Toyor Al Saeed | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/65 Toyor Al Saeed_Vocal.mp3` |
-| Trail Conditioners | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/80 Trail Conditioners_Vocal.mp3` |
-| Utlo bil Ilm | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/39 Utlo bil Ilm_Vocal.mp3` |
-| Wa Wa Da'aoona | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/71 Wa Wa Da'aoona_Vocal.mp3` |
-| Wadina Al Yawm | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/76 Wadina Al Yawm_Vocal.mp3` |
-| Waqafat Hurufi | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/06 Waqafat Hurufi_Vocal.mp3` |
-| We Greet You | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/87 We Greet You_Vocal.mp3` |
-| Wipe Your Tears for Allah is the Most Merciful | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/40 Wipe Your Tears for Allah is the Most Merciful_Vocal.mp3` |
-| Ya Arda Khair | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/15 Ya Arda Khair_Vocal.mp3` |
-| Ya Hafidh Al Quraan | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/04 Ya Hafidh Al Quraan_Vocal.mp3` |
-| Ya Laytel Werdi | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/03 Ya Laytel Werdi_Vocal.mp3` |
-| Ya Rabb | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/26 Ya Rabb_Vocal.mp3` |
-| Ya Ummi | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/28 Ya Ummi_Vocal.mp3` |
-| Yadika Ayyti Wafa'ee | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/74  Yadika Ayyti Wafa'ee_Vocal.mp3` |
-| Yasser | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/42 Yasser_Vocal.mp3` |
-| Yunadi Fuadi | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3.jpg` (album) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/Mp3 New/43 Yunadi Fuadi_Vocal.mp3` |
+| Aanoka Zawjati | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/24 Aanoka Zawjati_Vocal.mp3` |
+| Adhan | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/59 Adhan_Vocal.mp3` |
+| Al Mashka | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/29 Al Mashka_Vocal.mp3` |
+| Allah Yasa'a | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/72 Allah Yasa'a_Vocal.mp3` |
+| An Nooru Basana | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/56 An Nooru Basana_Vocal.mp3` |
+| An Nuru | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/22 An Nuru_Vocal.mp3` |
+| Ana Muslimon | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/30 Ana Muslimon_Vocal.mp3` |
+| Asraaruhu | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/68 Asraaruhu_Vocal.mp3` |
+| Asraaruhu_Vocal (1) | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/68 Asraaruhu_Vocal (1).mp3` |
+| Bab Al Raja Nasheed for the Distressed | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/41 Bab Al Raja Nasheed for the Distressed_Vocal.mp3` |
+| Blessed Be Your Efforts | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/78 Blessed Be Your Efforts_Vocal.mp3` |
+| Blind | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/32 Blind_Vocal.mp3` |
+| Bride of Light | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/44 Bride of Light_Vocal.mp3` |
+| Burhān Nasheed – Muhammad Al-Muqit | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `New Nasheeds/Muhammad Al Muqit N/Burhān Nasheed – Muhammad Al-Muqit.mp3` |
+| Close Your Eyes | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/33 Close Your Eyes_Vocal.mp3` |
+| Daooni Unaji | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/13 Daooni Unaji_Vocal.mp3` |
+| Daral Hasanan | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/51 Daral Hasanan_Vocal.mp3` |
+| Determined & Steadfastness | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/90 Determined & Steadfastness_Vocal.mp3` |
+| Eid Nasheed | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/58 Eid Nasheed_Vocal.mp3` |
+| Fatayat | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/27 Fatayat_Vocal.mp3` |
+| Gaza Al Ahrari | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/53 Gaza Al Ahrari_Vocal.mp3` |
+| Gently Dad | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/50 Gently Dad_Vocal.mp3` |
+| Ghiraasun | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/69 Ghiraasun_Vocal.mp3` |
+| Ghiras Al Akhlaq | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/20 Ghiras Al Akhlaq_Vocal.mp3` |
+| Halaqat Al Bayan | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/60 Halaqat Al Bayan_Vocal.mp3` |
+| Harfeen | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/01 Harfeen_Vocal.mp3` |
+| Hassan Overflowed | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/77 Hassan Overflowed_Vocal.mp3` |
+| Hathalaat | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/14 Hathalaat_Vocal.mp3` |
+| Healing The Sick | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/64 Healing The Sick_Vocal.mp3` |
+| Hibi Ansar Al Huda | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/25 Hibi Ansar Al Huda_Vocal.mp3` |
+| Holom Aghar | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/12 Holom Aghar_Vocal.mp3` |
+| Inni Al Qalei Nas | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/34 Inni Al Qalei Nas_Vocal.mp3` |
+| Khafaqat Al Noor | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/10 Khafaqat Al Noor_Vocal.mp3` |
+| Ma Bayna Ayatil | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/70 Ma Bayna Ayatil_Vocal.mp3` |
+| Maa Al Qamar | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/21 Maa Al Qamar_Vocal.mp3` |
+| Madrasa Al Jamia | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/66 Madrasa Al Jamia_Vocal.mp3` |
+| Maulaya | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/35 Maulaya_Vocal.mp3` |
+| Muqit Ash-Shu'ara V69 to V104 | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/75 Muqit Ash-Shu'ara V69 to V104_Vocal.mp3` |
+| Musalla | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/11 Musalla_Vocal.mp3` |
+| My Arabic Language | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/82 My Arabic Language_Vocal.mp3` |
+| My Beloved Child | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/18 My Beloved Child_Vocal.mp3` |
+| My Lord Forgive Me | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/55 My Lord Forgive Me_Vocal.mp3` |
+| My Mother, How Much I Love Her | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/83 My Mother, How Much I Love Her_Vocal.mp3` |
+| Nabata | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/08 Nabata_Vocal.mp3` |
+| New Wedding Nasheed | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/09 New Wedding Nasheed_Vocal.mp3` |
+| Orphans | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/54 Orphans_Vocal.mp3` |
+| Path of Success | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/85 Path of Success_Vocal.mp3` |
+| Prison is either Paradise or Hell | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/36 Prison is either Paradise or Hell_Vocal.mp3` |
+| Qalami | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/19 Qalami_Vocal.mp3` |
+| Quraan Recitation | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/23 Quraan Recitation_Vocal.mp3` |
+| Rabii Al Quloob | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/45 Rabii Al Quloob_Vocal.mp3` |
+| Rahaat | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/05 Rahaat_Vocal.mp3` |
+| Rings Glory | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/81 Rings Glory_Vocal.mp3` |
+| Ruh Al Shabab | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/61 Ruh Al Shabab_Vocal.mp3` |
+| Salaamun Salaam | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/73 Salaamun Salaam_Vocal.mp3` |
+| Saudi Club Badge in Sharjah | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/89 Saudi Club Badge in Sharjah_Vocal.mp3` |
+| Sautal Fanami | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/52 Sautal Fanami_Vocal.mp3` |
+| Spices Club | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/86 Spices Club_Vocal.mp3` |
+| Syria Nasheed | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/17 Syria Nasheed_Vocal.mp3` |
+| Tahani Al Hob | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/02 Tahani Al Hob_Vocal.mp3` |
+| Taweel | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/38 Taweel_Vocal.mp3` |
+| Taweel Al Shawq | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/37 Taweel Al Shawq_Vocal.mp3` |
+| The Book Of Allah is My Constitution | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/49 The Book Of Allah is My Constitution_Vocal.mp3` |
+| The Broken | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/62 The Broken_Vocal.mp3` |
+| The Feelings of Love | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/48 The Feelings of Love_Vocal.mp3` |
+| The Land of Al Wakra | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/88 The Land of Al Wakra_Vocal.mp3` |
+| The Light of Guidance | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/84 The Light of Guidance_Vocal.mp3` |
+| The Source Of Faith | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/57 The Source Of Faith_Vocal.mp3` |
+| The Way of The Tears | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/63 The Way of The Tears_Vocal.mp3` |
+| Toyor Al Saeed | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/65 Toyor Al Saeed_Vocal.mp3` |
+| Trail Conditioners | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/80 Trail Conditioners_Vocal.mp3` |
+| Utlo bil Ilm | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/39 Utlo bil Ilm_Vocal.mp3` |
+| Wa Wa Da'aoona | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/71 Wa Wa Da'aoona_Vocal.mp3` |
+| Wadina Al Yawm | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/76 Wadina Al Yawm_Vocal.mp3` |
+| Waqafat Hurufi | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/06 Waqafat Hurufi_Vocal.mp3` |
+| We Greet You | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/87 We Greet You_Vocal.mp3` |
+| Wipe Your Tears for Allah is the Most Merciful | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/40 Wipe Your Tears for Allah is the Most Merciful_Vocal.mp3` |
+| Ya Arda Khair | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/15 Ya Arda Khair_Vocal.mp3` |
+| Ya Hafidh Al Quraan | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/04 Ya Hafidh Al Quraan_Vocal.mp3` |
+| Ya Laytel Werdi | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/03 Ya Laytel Werdi_Vocal.mp3` |
+| Ya Rabb | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/26 Ya Rabb_Vocal.mp3` |
+| Ya Ummi | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/28 Ya Ummi_Vocal.mp3` |
+| Yadika Ayyti Wafa'ee | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/74  Yadika Ayyti Wafa'ee_Vocal.mp3` |
+| Yasser | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/42 Yasser_Vocal.mp3` |
+| Yunadi Fuadi | `Nasheed Thumbnails/01 - Arabic Nasheed Thumbnails/Muhammad Al Muqit - mp3 (2).jpg` (artist) | `01 - Arabic Nasheeds/14 - Muhammad Al Muqit/43 Yunadi Fuadi_Vocal.mp3` |
 
 ### Arabic / Musa Mustapha (3)
 

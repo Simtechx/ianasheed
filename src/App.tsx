@@ -14,8 +14,14 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const PopularPage = lazy(() => import("./pages/BrowsePages").then((m) => ({ default: m.PopularPage })));
 const NewPage = lazy(() => import("./pages/BrowsePages").then((m) => ({ default: m.NewPage })));
 const ArtistsPage = lazy(() => import("./pages/BrowsePages").then((m) => ({ default: m.ArtistsPage })));
+const ArtistDetailPage = lazy(() =>
+  import("./pages/BrowsePages").then((m) => ({ default: m.ArtistDetailPage })),
+);
 const CollectionsPage = lazy(() =>
   import("./pages/BrowsePages").then((m) => ({ default: m.CollectionsPage })),
+);
+const CollectionDetailPage = lazy(() =>
+  import("./pages/BrowsePages").then((m) => ({ default: m.CollectionDetailPage })),
 );
 const LanguagesPage = lazy(() => import("./pages/BrowsePages").then((m) => ({ default: m.LanguagesPage })));
 const FavouritesPage = lazy(() => import("./pages/BrowsePages").then((m) => ({ default: m.FavouritesPage })));
@@ -51,7 +57,9 @@ const App = () => (
                   <Route path="/popular" element={<PopularPage />} />
                   <Route path="/new" element={<NewPage />} />
                   <Route path="/artists" element={<ArtistsPage />} />
+                  <Route path="/artists/:artistId" element={<ArtistDetailPage />} />
                   <Route path="/collections" element={<CollectionsPage />} />
+                  <Route path="/collections/:collectionId" element={<CollectionDetailPage />} />
                   <Route path="/languages" element={<LanguagesPage />} />
                   <Route path="/favourites" element={<FavouritesPage />} />
                   <Route path="/recent" element={<RecentPage />} />

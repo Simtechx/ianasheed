@@ -101,7 +101,7 @@ export const tracks: Track[] = (catalog.tracks as {
   };
 });
 
-/** One representative track per album (or per artist if no album folder). */
+/** One representative track per album (or per artist if no album folder). Home rows only. */
 export function onePerAlbum(list: Track[]): Track[] {
   const seen = new Set<string>();
   const out: Track[] = [];
@@ -112,6 +112,31 @@ export function onePerAlbum(list: Track[]): Track[] {
     out.push(t);
   }
   return out;
+}
+
+export function tracksForArtist(artistId: string): Track[] {
+  const artist = artists.find((a) => a.id === artistId);
+  if (!artist) return [];
+  return tracks.filter((t) => t.artist === artist.name && t.language === artist.languages[0]);
+}
+
+export function tracksForCollection(collection: Collection): Track[] {
+  if (collection.id === "c5") return tracks.filter((t) => t.category === "kids");
+  const moods = collection.mood.map((m) => m.toLowerCase());
+  return tracks.filter((t) => t.mood.some((m) => moods.includes(m.toLowerCase())));
+}
+
+export function searchTracks(query: string): Track[] {
+  const needle = query.trim().toLowerCase();
+  if (!needle) return tracks;
+  return tracks.filter(
+    (t) =>
+      t.title.toLowerCase().includes(needle) ||
+      t.artist.toLowerCase().includes(needle) ||
+      (t.album || "").toLowerCase().includes(needle) ||
+      t.language.toLowerCase().includes(needle) ||
+      t.mood.some((m) => m.toLowerCase().includes(needle)),
+  );
 }
 
 export const artists: Artist[] = (catalog.artists as {
@@ -137,7 +162,7 @@ export const collections: Collection[] = [
     name: "Nasheed Classics",
     description: "The timeless Anasheed every collection should have.",
     mood: ["peaceful", "reflective"],
-    trackCount: 24,
+    trackCount: 0,
     gradient: "linear-gradient(135deg, #2D1F45, #4B3366)",
     image: "/collections/nasheed-classics.webp",
   },
@@ -147,7 +172,7 @@ export const collections: Collection[] = [
     name: "Ramadan Nights",
     description: "Night prayers and reflections for the holy month.",
     mood: ["night", "meditative"],
-    trackCount: 18,
+    trackCount: 0,
     gradient: "linear-gradient(135deg, #1A1025, #3D2A5C)",
     image: "/collections/ramadan-nights.webp",
   },
@@ -157,7 +182,7 @@ export const collections: Collection[] = [
     name: "Peaceful Morning",
     description: "Start your day with spiritual calm.",
     mood: ["peaceful", "uplifting"],
-    trackCount: 15,
+    trackCount: 0,
     gradient: "linear-gradient(135deg, #3D2A5C, #5A4578)",
     image: "/collections/peaceful-morning.webp",
   },
@@ -167,7 +192,7 @@ export const collections: Collection[] = [
     name: "Voices of Devotion",
     description: "The most beautiful voices in nasheed.",
     mood: ["ishq", "spiritual"],
-    trackCount: 20,
+    trackCount: 0,
     gradient: "linear-gradient(135deg, #4B3366, #2D1F45)",
     image: "/collections/voices-of-devotion.webp",
   },
@@ -187,11 +212,15 @@ export const collections: Collection[] = [
     name: "Heartfelt Dua",
     description: "Quiet prayers and soft reminders for the heart.",
     mood: ["dua", "reflective"],
-    trackCount: 16,
+    trackCount: 0,
     gradient: "linear-gradient(135deg, #3D2A5C, #1A1025)",
     image: "/collections/heartfelt-dua.webp",
   },
 ];
+
+for (const collection of collections) {
+  collection.trackCount = tracksForCollection(collection).length;
+}
 
 const arabicNames: Record<string, string> = {
   Arabic: "العربية",

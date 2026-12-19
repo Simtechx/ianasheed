@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
-import { tracks, onePerAlbum } from "@/data/mockData";
+import { searchTracks } from "@/data/mockData";
 import TrackCard from "@/components/TrackCard";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { getCachedMediaUrl, prefetchMediaKeys, warmImageUrl } from "@/lib/media";
@@ -10,20 +10,7 @@ const SearchPage = () => {
   const q = (params.get("q") || "").trim();
   const { currentTrack, isPlaying, playTrack } = usePlayer();
 
-  const results = useMemo(() => {
-    if (!q) return onePerAlbum(tracks).slice(0, 48);
-    const needle = q.toLowerCase();
-    return onePerAlbum(
-      tracks.filter(
-        (t) =>
-          t.title.toLowerCase().includes(needle) ||
-          t.artist.toLowerCase().includes(needle) ||
-          (t.album || "").toLowerCase().includes(needle) ||
-          t.language.toLowerCase().includes(needle) ||
-          t.mood.some((m) => m.toLowerCase().includes(needle)),
-      ),
-    ).slice(0, 120);
-  }, [q]);
+  const results = useMemo(() => searchTracks(q), [q]);
 
   useEffect(() => {
     const keys = results.slice(0, 20).map((t) => t.coverKey);
@@ -51,6 +38,9 @@ const SearchPage = () => {
           className="w-full max-w-xl glass-1 rounded-full px-4 py-2.5 text-sm text-cream placeholder:text-muted-foreground outline-none"
           autoFocus
         />
+        <div className="mt-3 text-[12px] text-muted-foreground">
+          {results.length} track{results.length === 1 ? "" : "s"}
+        </div>
       </div>
 
       {results.length === 0 ? (

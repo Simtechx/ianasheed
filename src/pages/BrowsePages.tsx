@@ -1,6 +1,14 @@
 import { useEffect, type ReactNode } from "react";
-import { useNavigate } from "react-router-dom";
-import { tracks, artists, collections, languages as langData, onePerAlbum } from "@/data/mockData";
+import { useNavigate, useParams } from "react-router-dom";
+import {
+  tracks,
+  artists,
+  collections,
+  languages as langData,
+  tracksForArtist,
+  tracksForCollection,
+  type Track,
+} from "@/data/mockData";
 import TrackCard from "@/components/TrackCard";
 import CollectionCard from "@/components/CollectionCard";
 import { useLibrary } from "@/contexts/LibraryContext";
@@ -30,7 +38,7 @@ const PageShell = ({ eyebrow, title, children }: { eyebrow: string; title: strin
   </div>
 );
 
-const TrackGrid = ({ items }: { items: ReturnType<typeof onePerAlbum> }) => {
+const TrackGrid = ({ items }: { items: Track[] }) => {
   const { currentTrack, isPlaying, playTrack } = usePlayer();
 
   useEffect(() => {
@@ -56,15 +64,18 @@ const TrackGrid = ({ items }: { items: ReturnType<typeof onePerAlbum> }) => {
   );
 };
 
-export const PopularPage = () => (
-  <PageShell eyebrow="Top Anasheed" title="Popular">
-    <TrackGrid items={onePerAlbum(tracks.filter((t) => t.category === "general")).slice(0, 60)} />
-  </PageShell>
-);
+export const PopularPage = () => {
+  const items = tracks.filter((t) => t.category === "general");
+  return (
+    <PageShell eyebrow="Top Anasheed" title="Popular">
+      <TrackGrid items={items} />
+    </PageShell>
+  );
+};
 
 export const NewPage = () => {
-  const newTracks = onePerAlbum(tracks.filter((t) => t.category === "new"));
-  const items = newTracks.length ? newTracks : onePerAlbum(tracks).slice(0, 60);
+  const newTracks = tracks.filter((t) => t.category === "new");
+  const items = newTracks.length ? newTracks : tracks;
   return (
     <PageShell eyebrow="Latest Additions" title="New">
       <TrackGrid items={items} />
@@ -82,7 +93,7 @@ export const ArtistsPage = () => {
             key={artist.id}
             type="button"
             className="text-center card-hover"
-            onClick={() => navigate(`/search?q=${encodeURIComponent(artist.name)}`)}
+            onClick={() => navigate(`/artists/${artist.id}`)}
           >
             <div className="w-[72px] h-[72px] rounded-full mx-auto glass-2 flex items-center justify-center mb-2">
               <span className="text-2xl font-serif text-cream opacity-60">{artist.initial}</span>
@@ -107,7 +118,7 @@ export const CollectionsPage = () => {
             collection={col}
             className="h-[140px]"
             priority={index < 5}
-            onClick={() => navigate(`/search?q=${encodeURIComponent(col.mood[0] || col.name)}`)}
+            onClick={() => navigate(`/collections/${col.id}`)}
           />
         ))}
       </div>
@@ -119,7 +130,7 @@ export const LanguagesPage = () => (
   <PageShell eyebrow="Browse by" title="Languages">
     <div className="space-y-10">
       {langData.map((lang) => {
-        const items = onePerAlbum(tracks.filter((t) => t.language === lang.name)).slice(0, 30);
+        const items = tracks.filter((t) => t.language === lang.name);
         return (
           <div key={lang.name}>
             <div className="mb-4 flex items-end justify-between gap-4">
@@ -216,7 +227,7 @@ export const RecentPage = () => {
 };
 
 export const KidsPage = () => {
-  const kidsTracks = onePerAlbum(tracks.filter((t) => t.category === "kids"));
+  const kidsTracks = tracks.filter((t) => t.category === "kids");
   return (
     <PageShell eyebrow="Safe & Joyful" title="Kids Mode">
       {kidsTracks.length === 0 ? (
@@ -225,6 +236,64 @@ export const KidsPage = () => {
         </div>
       ) : (
         <TrackGrid items={kidsTracks} />
+      )}
+    </PageShell>
+  );
+};
+
+export const ArtistDetailPage = () => {
+  const { artistId } = useParams();
+  const artist = artists.find((a) => a.id === artistId);
+  const items = artist ? tracksForArtist(artist.id) : [];
+  if (!artist) {
+    return (
+      <PageShell eyebrow="Discover" title="Artist">
+        <div className="glass-1 p-8 rounded-2xl text-center text-sm text-muted-foreground">
+          Artist not found.
+        </div>
+      </PageShell>
+    );
+  }
+  return (
+    <PageShell eyebrow={artist.languages[0] || "Artist"} title={artist.name}>
+      <div className="mb-5 text-[12px] text-muted-foreground">
+        {items.length} track{items.length === 1 ? "" : "s"}
+      </div>
+      {items.length === 0 ? (
+        <div className="glass-1 p-8 rounded-2xl text-center text-sm text-muted-foreground">
+          No tracks for this artist.
+        </div>
+      ) : (
+        <TrackGrid items={items} />
+      )}
+    </PageShell>
+  );
+};
+
+export const CollectionDetailPage = () => {
+  const { collectionId } = useParams();
+  const collection = collections.find((c) => c.id === collectionId);
+  const items = collection ? tracksForCollection(collection) : [];
+  if (!collection) {
+    return (
+      <PageShell eyebrow="Curated & Personal" title="Collection">
+        <div className="glass-1 p-8 rounded-2xl text-center text-sm text-muted-foreground">
+          Collection not found.
+        </div>
+      </PageShell>
+    );
+  }
+  return (
+    <PageShell eyebrow="Collection" title={collection.name}>
+      <div className="mb-5 text-[12px] text-muted-foreground">
+        {collection.description} · {items.length} track{items.length === 1 ? "" : "s"}
+      </div>
+      {items.length === 0 ? (
+        <div className="glass-1 p-8 rounded-2xl text-center text-sm text-muted-foreground">
+          No tracks in this collection.
+        </div>
+      ) : (
+        <TrackGrid items={items} />
       )}
     </PageShell>
   );
